@@ -1,1 +1,1 @@
-Welcome to the sylph wiki!
+Welcome to the sylph wiki. See the sidebar (---->) for tutorials and more information. 
