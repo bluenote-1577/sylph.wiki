@@ -14,13 +14,13 @@ cd sylph
 # sketch reads and genomes. fastq -> samples, fasta -> queries
 sylph sketch test_files/o157_reads.fastq test_files/e.coli*.fa -o database
 
-# query for ANI; *.sylqueries are queried against samples for ANI.
+# query for ANI 
 sylph contain o157_reads.fastq.sylsp database.syldb
 
 # ALTERNATIVE: lazy containment without pre-sketching also works 
 sylph contain test_files/*
 ```
-There are two types of files: `*.sylqueries` and `*.sylsample`.
+There are two types of files: `*.syldb` and `*.sylsp`.
 - **FASTQ files** are treated as **samples** and turn into `*.sylsp` 
 - **FASTA files** are treated as **genomes** and turn into `*.syldb`
 - For other behaviour, see the `--sample-force`, `--query-force` and `-1, -2` options. 
@@ -36,7 +36,7 @@ test_files/o157_reads.fastq	test_files/e.coli-EC590.fasta	98.25	0.319	98.04-98.5
 test_files/o157_reads.fastq	test_files/e.coli-K12.fasta	98.16	0.327	97.97-98.48	0.327	0.29-0.35	1	1.169	3114/19485	94.26	NC_007779.1 Escherichia coli str. K-12 substr. W3110, complete sequence
 ```
 
-The o157_reads.fastq is a "sample" containing only E. coli O157 with 1x coverage, 95% identity reads. We checked the containment of the database within this sample using the `contain` option. This can be interpreted as nearest-neighbour ANI searching for each genome within the database. 
+The o157_reads.fastq is a "sample" containing only E. coli O157 with 1x coverage, 95% identity reads (i.e. 5% error reads). We checked the containment of the database within this sample using the `contain` option. This can be interpreted as nearest-neighbour ANI searching for each genome within the database. 
 
 1. The 3rd column gives the coverage adjusted ANI between the genome and this sample. **This is the main number you should care about**.
 2. The second last column is the Naive ANI -- what you would approximately get without sylph's statistical adjustment (i.e. if you used Mash or Sourmash).
