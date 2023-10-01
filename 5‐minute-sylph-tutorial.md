@@ -23,7 +23,7 @@ sylph contain test_files/*
 There are two types of files: `*.syldb` and `*.sylsp`.
 - **FASTQ files** are treated as **samples** and turn into `*.sylsp` 
 - **FASTA files** are treated as **genomes** and turn into `*.syldb`
-- For other behaviour, see the `--sample-force`, `--query-force` and `-1, -2` options. 
+- For other behaviour, see the `--sample-force`, `--db-force` and `-1, -2` options. 
 
 Genomes are aggregated into one `syldb` file, and each genome is queried against all `sylsp`s. 
 
