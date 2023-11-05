@@ -37,7 +37,9 @@ ls *.sylphmpa
 
 The script `sylph_to_taxprof.py` requires Python and pandas. It groups all of your results by sample name, and then outputs a file called `sample.sylphmpa` with the above format for each sample. The `gtdb_r214_metadata.tsv.gz` file links the GTDB taxonomy to each genome. 
 
-## TLDR: Custom taxonomies
+## Custom taxonomies
+
+The `gtdb_r214_metadata.tsv` file specified by the `-m` option is a file with two columns. The first column is the name of your fasta file, and the second column is a taxonomy string that looks like `d__Archaea;p__Methanobacteriota_B;c__Thermococci;o__Thermococcales;f__Thermococcaceae;g__Thermococcus_A;s__Thermococcus_A alcaliphilus`.
 
 Let's say you want to add genome1.fa and genome2.fa, two new MAGs not in the GTDB database, to the GTDB taxonomy. Instead of using the `gtdb_r214_metadata.tsv` file, change it to look like this by appending two new lines:
 
@@ -53,12 +55,4 @@ and use it for the `-m` option in the python script.
 
 **READ IF USING REFSEQ GENOMES**: **If '_genomic' is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1_ASM286364v1", instead of the whole file name in the first column.**
 
-## Explanation 
-
-The `gtdb_r214_metadata.tsv` file specified by the `-m` option is a file with two columns. The first column is the name of your fasta file, and the second column is a taxonomy string that looks like `d__Archaea;p__Methanobacteriota_B;c__Thermococci;o__Thermococcales;f__Thermococcaceae;g__Thermococcus_A;s__Thermococcus_A alcaliphilus`.
-
-The `sylph_to_taxprof.py` file is really quite simple. If you're serious about creating a new taxonomy, it should be short enough to read. All it does is
-
-1. takes each genome name in your sylph result, and finds the corresponding tax string in the metadata file. 
-* WARNING: files with the string `_genomic` in them are processed differently
-2. Uses the tax string information to create the `.sylphmpa` file. 
+The `sylph_to_taxprof.py` file is really quite simple. If you're serious about using a new taxonomy, it should be short enough to read. 
