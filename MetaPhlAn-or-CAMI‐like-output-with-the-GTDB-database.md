@@ -25,7 +25,7 @@ There are four important columns:
 
 ## How to generate taxonomic outputs for the GTDB-R214 database
 
-sylph currently supports the GTDB-R214 dereplicated database (i.e. the 85,205 representative genomes): see https://gtdb.ecogenomic.org/. 
+sylph currently supports the GTDB-R214 dereplicated database (i.e. the 85,205 representative genomes): see https://gtdb.ecogenomic.org/. The pre-sketched version is available here: https://storage.googleapis.com/sylph-stuff/v0.3-c200-gtdb-r214.syldb
 
 In the `sylph/scripts/` folder, the `sylph/scripts/sylph_to_taxprof.py` can be used as follows
 
