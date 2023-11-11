@@ -113,7 +113,11 @@ sylph profile contigs.syldb reads_1.paired.fq.sylsp -u --min-number-kmers 10 --r
 ```
 
 - `-i` and `-1,-2` are used for sketching contigs and reads -- all at once. 
+
+**Calculating coverage accurately** -- this scales the coverage to a true value, otherwise a consistent underestimate is output. Accurately *scaled* coverages may not be needed for some applications. 
 - `-u` is needed to estimate the true coverage. If you do not use `-u`, you'll get the effective coverage instead, which is smaller.
 - `--read-len` is needed for small reads. If 2x150bp reads, `--read-len` is 150.
 - `--read-seq-id` set to 99 for reads with 99% accuracy. You can omit this (see above). If you are calculating reads from multiple samples, setting read-seq-id to be constant across your batch is preferable. 
+
+**IMPORTANT FOR SMALL CONTIGS**
 - `--min-number-kmers` states the minimum number of k-mers needed for sylph to output a result. This is approximately contig length divided by `-c`. With default settings, `--min-number-kmers 10` can work with contigs ~2500 bp. For smaller contigs, consider `-c 100` and maybe 3-4 for this value.
