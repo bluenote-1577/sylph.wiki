@@ -86,7 +86,7 @@ sylph profile genome1.fa genome2.fa sample.sylsp
 
 - If you input fastas and fastqs into profile/query, sylph will sketch them and then use them. 
 
-### Estimating percentage of unknown reads
+#### Estimating percentage of unknown reads
 
 sylph can estimate the percentage of your reads that are not classified or unknown. While sylph does not classify reads directly, it can see how many genomes are detected vs how many reads you have. 
 
