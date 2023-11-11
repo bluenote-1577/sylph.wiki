@@ -109,7 +109,7 @@ This estimate works well for metagenomes that are (1) not too complex, e.g. huma
 
 ```sh
 sylph sketch -i contigs.fa -o contigs -1 reads_1.fq -2 reads_2.fq
-sylph profile contigs.syldb reads_1.paired.sylsp -u --min-number-kmers 10 --read-len 150 --read-seq-id 99 -o results.tsv 
+sylph profile contigs.syldb reads_1.paired.fq.sylsp -u --min-number-kmers 10 --read-len 150 --read-seq-id 99 -o results.tsv 
 ```
 
 - `-i` and `-1,-2` are used for sketching contigs and reads -- all at once. 
