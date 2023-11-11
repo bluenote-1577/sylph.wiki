@@ -97,6 +97,7 @@ sylph can estimate the percentage of your reads that are not classified or unkno
 ```sh
 sylph profile -u database.syldb sample.sylsp -o results_with_unknown.tsv
 
+# input read identities. see below for information on the --read-seq-id parameter. 
 sylph profile -u --read-seq-id 99.1 database.syldb sample.sylsp -o results_with_unknown.tsv
 ```
 
