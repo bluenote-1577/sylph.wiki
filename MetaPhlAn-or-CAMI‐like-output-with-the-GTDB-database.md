@@ -56,4 +56,4 @@ genome2.fa d__Bacteria;(...);g__My_genus_name;s__My species name2`
 ```
 and use it for the `-m` option in the python script. Don't add the `t__STRAIN` line; the script does it automatically. 
 
-**READ IF USING REFSEQ GENOMES**: **If '_genomic' is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1_ASM286364v1", instead of the whole file name in the first column.**
+**READ IF USING REFSEQ OR NEW GTDB GENOMES**: **If '_genomic' is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1_ASM286364v1", instead of the whole file name in the first column.**
