@@ -81,7 +81,11 @@ sylph profile *.sylsp *.syldb -t 50 -o results.tsv
 #### lazy profiling/querying without sketching
 
 ```sh
+#raw genomes
 sylph profile genome1.fa genome2.fa sample.sylsp
+
+#raw reads
+sylph profile raw_reads.fq database.syldb
 ```
 
 - If you input fastas and fastqs into profile/query, sylph will sketch them and then use them. 
