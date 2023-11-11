@@ -98,7 +98,7 @@ sylph profile -u --read-seq-id 99.1 database.syldb sample.sylsp -o results_with_
 
 - `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads. 
 
-### IMPORTANT `-u` ACCURACY NOTE
+#### IMPORTANT `-u` ACCURACY NOTE
 
 `-u` needs the percent identity of your sequences. You can supply a `--read-seq-id`, e.g. 99-99.5 works fine for Illumina reads. If you do not, `-u` will estimate sequence identity. 
 
@@ -109,10 +109,11 @@ This estimate works well for metagenomes that are (1) not too complex, e.g. huma
 
 ```sh
 sylph sketch -i contigs.fa -o contigs -1 reads_1.fq -2 reads_2.fq
-sylph profile contigs.syldb reads_1.paired.sylsp -u --read-len 150 --read-seq-id 99 -o results.tsv
+sylph profile contigs.syldb reads_1.paired.sylsp -u --min-number-kmers 10 --read-len 150 --read-seq-id 99 -o results.tsv 
 ```
 
 - `-i` and `-1,-2` are used for sketching contigs and reads -- all at once. 
 - `-u` is needed to estimate the true coverage. If you do not use `-u`, you'll get the effective coverage instead, which is smaller.
 - `--read-len` is needed for small reads. If 2x150bp reads, `--read-len` is 150.
 - `--read-seq-id` set to 99 for reads with 99% accuracy. You can omit this (see above). If you are calculating reads from multiple samples, setting read-seq-id to be constant across your batch is preferable. 
+- `--min-number-kmers` states the minimum number of k-mers needed for sylph to output a result. This is approximately contig length divided by `-c`. With default settings, `--min-number-kmers 10` can work with contigs ~2500 bp. For smaller contigs, consider `-c 100` and maybe 3-4 for this value.
