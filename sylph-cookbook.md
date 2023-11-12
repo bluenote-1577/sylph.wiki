@@ -10,9 +10,10 @@
   * [Profiling/querying](#profiling-querying)
       - [standard profiling/querying](#standard-profiling-querying)
       - [lazy profiling/querying without sketching](#lazy-profiling-querying-without-sketching)
-    + [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
-    + [IMPORTANT `-u` ACCURACY NOTE](#important---u--accuracy-note)
-    + [Estimating coverage for contigs](#estimating-coverage-for-contigs)
+      - [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
+      - [IMPORTANT `-u` ACCURACY NOTE](#important---u--accuracy-note)
+      - [Estimating coverage for contigs](#estimating-coverage-for-contigs)
+
 
 ## Read sketching options
 
