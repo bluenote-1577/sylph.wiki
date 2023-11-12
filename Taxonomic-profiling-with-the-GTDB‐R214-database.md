@@ -33,7 +33,7 @@ wget https://storage.googleapis.com/sylph-stuff/v0.3-c1000-gtdb-r214.syldb -O gt
 
 Assuming you have the GTDB-R214 genome database present in a folder called `gtdb_genomes_reps_r214/`, do the following:
 
-1. Compile all GTDB genomes into a list file: ` gtdb_genomes_reps_r214 | grep .fna > gtdb_all.txt  `
+1. Compile all GTDB genomes into a list file: `find gtdb_genomes_reps_r214 | grep .fna > gtdb_all.txt  `
 2. Create a database with: `sylph sketch -l gtdb_all.txt -t 50 -o gtdb_database`
 
 ## 2. Download and index mouse-gut metagenome
