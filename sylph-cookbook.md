@@ -1,5 +1,3 @@
-# sylph cookbook
-
   * [Read sketching options](#read-sketching-options)
       - [sketching many paired-end reads](#sketching-many-paired-end-reads)
       - [sketching single-end reads](#sketching-single-end-reads)
@@ -10,6 +8,7 @@
   * [Profiling/querying](#profiling-querying)
       - [standard profiling/querying](#standard-profiling-querying)
       - [lazy profiling/querying without sketching](#lazy-profiling-querying-without-sketching)
+      - [profiling small genomes (e.g. viruses)](#profiling-small-genomes--eg-viruses-)
       - [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
       - [IMPORTANT `-u` ACCURACY NOTE](#important---u--accuracy-note)
       - [Estimating coverage for contigs](#estimating-coverage-for-contigs)
@@ -90,6 +89,19 @@ sylph profile raw_reads.fq database.syldb
 ```
 
 - If you input fastas and fastqs into profile/query, sylph will sketch them and then use them. 
+
+#### profiling small genomes (e.g. viruses)
+
+```sh
+sylph sketch -c 100 virus_genomes.fa -i -o viruses
+sylph sketch -c 200 prokaryotic_genomes/* -o proks -t 50
+sylph sketch -c 100 read.fq 
+sylph profile *.sylsp *.syldb -t 50 -o results.tsv --min-number-kmers 20 -o results.tsv
+```
+
+- Sketch viruses at `-c 100`, reads at `-c 100`, but genomes at `-c 200`. sylph actually runs without issues if the -c for all genomes is >= the -c for reads, which is a very useful technique. 
+- Sketching smaller genomes with smaller `-c` is preferable. 
+- Be sure to set `--min-num-kmers` to smaller than default (50) if you care about outputting results for small genomes. 
 
 #### Estimating percentage of unknown reads
 
