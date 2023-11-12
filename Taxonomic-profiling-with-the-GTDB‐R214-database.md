@@ -1,6 +1,6 @@
 In this tutorial, we will use sylph to perform 
 
-1. Prokaryotic metagenomic profiling with the GTDB-R214 database 
+1. Multi-sample prokaryotic metagenomic profiling with the GTDB-R214 database 
 2. output a taxonomic output like MetaPhlAn. 
 
 ### Requirements:
