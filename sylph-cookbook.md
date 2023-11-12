@@ -1,17 +1,19 @@
-  * [Read sketching options](#read-sketching-options)
-      - [sketching many paired-end reads](#sketching-many-paired-end-reads)
-      - [sketching single-end reads](#sketching-single-end-reads)
-  * [Database sketching options](#database-sketching-options)
-      - [Creating a database of fasta files](#creating-a-database-of-fasta-files)
-      - [Creating a database of contigs or if genomes are all in one fasta file (e.g. viruses)](#creating-a-database-of-contigs-or-if-genomes-are-all-in-one-fasta-file--eg-viruses-)
-      - [sketching a large database (> 50,000 files)](#sketching-a-large-database----50-000-files-)
-  * [Profiling/querying](#profiling-querying)
-      - [standard profiling/querying](#standard-profiling-querying)
-      - [lazy profiling/querying without sketching](#lazy-profiling-querying-without-sketching)
-      - [profiling small genomes (e.g. viruses)](#profiling-small-genomes--eg-viruses-)
-      - [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
-      - [IMPORTANT `-u` ACCURACY NOTE](#important---u--accuracy-note)
-      - [Estimating coverage for contigs](#estimating-coverage-for-contigs)
+# Sylph cookbook
+
+- [Read sketching options](#read-sketching-options)
+    + [sketching many paired-end reads](#sketching-many-paired-end-reads)
+    + [sketching single-end reads](#sketching-single-end-reads)
+- [Database sketching options](#database-sketching-options)
+    + [Creating a database of fasta files](#creating-a-database-of-fasta-files)
+    + [Creating a database of contigs or if genomes are all in one fasta file (e.g. viruses)](#creating-a-database-of-contigs-or-if-genomes-are-all-in-one-fasta-file--eg-viruses-)
+    + [sketching a large database (> 50,000 files)](#sketching-a-large-database----50-000-files-)
+- [Profiling/querying](#profiling-querying)
+    + [standard profiling/querying](#standard-profiling-querying)
+    + [lazy profiling/querying without sketching](#lazy-profiling-querying-without-sketching)
+    + [profiling small genomes (e.g. viruses)](#profiling-small-genomes--eg-viruses-)
+    + [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
+    + [IMPORTANT `-u` ACCURACY NOTE](#important---u--accuracy-note)
+    + [Estimating coverage for contigs](#estimating-coverage-for-contigs)
 
 
 ## Read sketching options
