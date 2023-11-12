@@ -1,24 +1,25 @@
+
 # Sylph cookbook
 
-- [Read sketching options](#read-sketching-options)
-    + [sketching many paired-end reads](#sketching-many-paired-end-reads)
-    + [sketching single-end reads](#sketching-single-end-reads)
-- [Database sketching options](#database-sketching-options)
-    + [Creating a database of fasta files](#creating-a-database-of-fasta-files)
-    + [Creating a database of contigs or if genomes are all in one fasta file (e.g. viruses)](#creating-a-database-of-contigs-or-if-genomes-are-all-in-one-fasta-file--eg-viruses-)
-    + [sketching a large database (> 50,000 files)](#sketching-a-large-database----50-000-files-)
-- [Profiling/querying](#profiling-querying)
-    + [standard profiling/querying](#standard-profiling-querying)
-    + [lazy profiling/querying without sketching](#lazy-profiling-querying-without-sketching)
-    + [profiling small genomes (e.g. viruses)](#profiling-small-genomes--eg-viruses-)
-    + [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
-    + [IMPORTANT `-u` ACCURACY NOTE](#important---u--accuracy-note)
-    + [Estimating coverage for contigs](#estimating-coverage-for-contigs)
+  * [Read sketching options](#read-sketching-options)
+      - [Sketching many paired-end reads](#sketching-many-paired-end-reads)
+      - [Sketching single-end reads](#sketching-single-end-reads)
+  * [Database sketching options](#database-sketching-options)
+      - [Creating a database of fasta files](#creating-a-database-of-fasta-files)
+      - [Creating a database of contigs or if genomes are all in one fasta file](#creating-a-database-of-contigs-or-if-genomes-are-all-in-one-fasta-file)
+      - [Sketching a large database](#sketching-a-large-database)
+  * [Profiling/querying](#profiling-querying)
+      - [Standard profiling and querying](#standard-profiling-and-querying)
+      - [Lazy profiling and querying without sketching](#lazy-profiling-and-querying-without-sketching)
+      - [Profiling small genomes such as viruses](#profiling-small-genomes-such-as-viruses)
+      - [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
+      - [Important notes for estimating unknown percentage](#important-notes-for-estimating-unknown-percentage)
+      - [Estimating coverage for contigs](#estimating-coverage-for-contigs)
 
 
 ## Read sketching options
 
-#### sketching many paired-end reads
+#### Sketching many paired-end reads
 
 ```sh
 sylph sketch -1 *_1.fastq.gz -2 *_2.fastq.gz -d my_sketches -t 50 
@@ -28,13 +29,13 @@ sylph sketch -1 *_1.fastq.gz -2 *_2.fastq.gz -d my_sketches -t 50
 - `-t`: parallelized sketching over the samples. Each sample uses 1 thread, but many 5 samples would use 5 threads. 
 - `-d`: all read sketches are output to a new folder called `my_sketches`. Folder will be created if not present
 
-#### sketching single-end reads
+#### Sketching single-end reads
 
 ```sh
 sylph sketch -r reads1.fq reads2.fa
 sylph sketch reads1.fq 
 
-# DON"T DO: sylph sketch reads.fa
+# DON'T DO: sylph sketch reads.fa
 ```
 
 - `-r`: you can sketch many single-end reads at once. 
@@ -53,14 +54,14 @@ sylph sketch -g genomes/*.fa.gz -o database -t 50
 - fasta files are assumed to be genomes. All genomes combined to new file called `database.syldb`. 
 - `-t`: sketching can use many threads
 
-#### Creating a database of contigs or if genomes are all in one fasta file (e.g. viruses)
+#### Creating a database of contigs or if genomes are all in one fasta file 
 ```sh
 sylph sketch all_genomes.fa -i -o contig_database
 ```
 - `-i` considers every record in a fasta (i.e. contig) as a genome
 - This is single-threaded currently, so a bit slower
 
-#### sketching a large database (> 50,000 files)
+#### Sketching a large database
 
 ```sh 
 sylph sketch -l genome_list.txt -t 50
@@ -70,7 +71,7 @@ sylph sketch -l genome_list.txt -t 50
 
 ## Profiling/querying
 
-#### standard profiling/querying
+#### Standard profiling and querying
 
 ```sh
 sylph profile *.sylsp *.syldb -t 50 -o results.tsv
@@ -80,7 +81,7 @@ sylph profile *.sylsp *.syldb -t 50 -o results.tsv
 - `-t`: 50 threads used. Even single-sample vs single-database is multi-threaded. 
 - `-o`: output results to a file. Can also redirect using `>` instead of `-o`. 
 
-#### lazy profiling/querying without sketching
+#### Lazy profiling and querying without sketching
 
 ```sh
 #raw genomes
@@ -92,7 +93,7 @@ sylph profile raw_reads.fq database.syldb
 
 - If you input fastas and fastqs into profile/query, sylph will sketch them and then use them. 
 
-#### profiling small genomes (e.g. viruses)
+#### Profiling small genomes such as viruses
 
 ```sh
 sylph sketch -c 100 virus_genomes.fa -i -o viruses
@@ -118,7 +119,7 @@ sylph profile -u --read-seq-id 99.1 database.syldb sample.sylsp -o results_with_
 
 - `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads. 
 
-#### IMPORTANT `-u` ACCURACY NOTE
+#### Important notes for estimating unknown percentage
 
 `-u` needs the percent identity of your sequences. You can supply a `--read-seq-id`, e.g. 99-99.5 works fine for Illumina reads. If you do not, `-u` will estimate sequence identity. 
 
