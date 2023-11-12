@@ -137,4 +137,4 @@ Note that the `t__GCA_...` ranks, which are strain/genome-level ranks, have an a
 
 We have just shown how sylph can do multi-sample profiling against the GTDB-R214 database very efficiently, while giving ANI information as well. 
 
-To do taxonomic profiling with other databases, see https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph.  Alternatively, consider just analyzing sylph's resulting TSV file; it contains more information than the taxonomic profile. 
+To do taxonomic profiling with other databases, see https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph.  Alternatively, consider just analyzing sylph's resulting TSV file; it contains some useful information not present in the taxonomic profile. 
