@@ -42,27 +42,31 @@ Let's download and index a mouse gut metagenomes:
 
 ```sh
 wget https://storage.googleapis.com/sylph-stuff/mouse_1.fq.gz
+wget https://storage.googleapis.com/sylph-stuff/B-mouse_1.fq.gz
+
 wget https://storage.googleapis.com/sylph-stuff/mouse_2.fq.gz
+wget https://storage.googleapis.com/sylph-stuff/B-mouse_2.fq.gz
+
 ```
 
-We now have one set of paired-reads. The original reads have been downsampled to only 100k reads. 
-
-For paired-end reads, sylph must sketch the reads first as follows:
+We now have two sets of paired-reads. For paired-end reads, sylph must sketch the reads first as follows:
 
 ```sh
-sylph sketch -1 mouse_1.fq.gz -2 mouse_2.fq.gz 
+sylph sketch -1 *mouse_1.fq.gz -2 *mouse_2.fq.gz 
 ```
 
-This outputs a file called `mouse_1.fq.gz.paired.sylsp`. The `paired` indicates the sketch was created with the `-1,-2` options, and the `sylsp` indicates that it is indexed. 
+**sylph can sketch multiple samples at once.** This allows for multi-threaded sketching and is more efficient.
+
+This outputs two files called `mouse_1.fq.gz.paired.sylsp` and `B-mouse_1.fq.gz.paired.sylsp`. The `paired` indicates the sketch was created with the `-1,-2` options, and the `sylsp` indicates that it is indexed. 
 
 **WARNING**: Do not interleave paired-end reads. sylph will give more accurate results if you do not concatenate/interleave your reads. 
 
 ## 3. Metagenomic profiling with sylph
 
-To profile with sylph, run the following:
+To multi-sample profile with sylph, run the following:
 
 ```sh
-sylph profile mouse_1.fq.gz.paired.sylsp gtdb_database.syldb -t 10 -o results.tsv
+sylph profile *mouse_1.fq.gz.paired.sylsp gtdb_database.syldb -t 10 -o results.tsv
 ```
 
 This uses 10 threads to profile the metagenome against our database into a file called `results.tsv`. 
@@ -84,7 +88,7 @@ mouse_1.fq	gtdb_genomes_reps_r214/database/GCA/910/587/685/GCA_910587685.1_genom
 
 ```
 
-You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the definitions of each of the columns. Various metrics including (effective) coverage estimates, ANIs, abundances, etc are output. 
+You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the definitions of each of the columns. Various metrics, including (effective) coverage estimates, ANIs, abundances, etc are output. 
 
 ## 4. Get a taxonomic profile
 
@@ -96,9 +100,10 @@ Run the following commands:
 git clone https://github.com/bluenote-1577/sylph
 python sylph/scripts/sylph_to_taxprof.py -s results.tsv -m  sylph/scripts/gtdb_r214_metadata.tsv.gz -o prefix_
 ls prefix_mouse_1.fq.gz.sylphmpa
+ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
 
-Briefly, the python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`), for each sample in the results file, outputs a new file called `prefix_MYSAMPLENAME.sylphmpa`. Investigating the file gives the following:
+Briefly, the python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`), for each sample in the results file, outputs a new file called `prefix_MYSAMPLENAME.sylphmpa`. Investigating one file gives the following:
 
 ```
 head -n 20 prefix_mouse_1.fq.sylphmpa                                                                                        (taxprof) 
@@ -127,3 +132,9 @@ d__Bacteria|p__Bacillota_A|c__Clostridia|o__Lachnospirales|f__Lachnospiraceae|g_
 This file is a taxonomic profile similar to what MetaPhlAn outputs. Each taxonomic rank has an associated taxonomic or sequence abundance. Basically, taxonomic abundance normalizes by genome sizes, whereas sequence abundance is the % of reads assigned to a taxonomic rank. 
 
 Note that the `t__GCA_...` ranks, which are strain/genome-level ranks, have an associated ANI output. The other ranks do not. 
+
+## 5. Conclusion
+
+We have just shown how sylph can do multi-sample profiling against the GTDB-R214 database very efficiently, while giving ANI information as well. 
+
+To do taxonomic profiling with other databases, see https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph.  Alternatively, consider just analyzing sylph's resulting TSV file; it contains more information than the taxonomic profile. 
