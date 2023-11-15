@@ -79,3 +79,7 @@ Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_
 Notice the new `Sequence_abundance` and `Taxonomic_abundance` columns, which gives the relative abundances as a percentage. See https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8184642/ for how taxonomic and sequence abundance differ.
 
 There is only 1 genome in the sample, so it has 100% abundance. 
+
+### Real profiling against a database
+
+See the [tutorial here](https://github.com/bluenote-1577/sylph/wiki/Taxonomic-profiling-with-the-GTDB%E2%80%90R214-database) to learn how to profile against the GTDB database, an actual database of 85,205 genomes prokaryotic genomes. 
