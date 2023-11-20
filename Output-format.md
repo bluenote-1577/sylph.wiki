@@ -1,3 +1,14 @@
+## Note on containment ANI
+
+In sylph, ANI implicitly means **containment ANI** between a genome and a metagenome. We work with **genome-metagenome** similarity. 
+
+Containment ANI is calculated from the number of k-mers in a reference genome contained in a metagenome. 
+1. If the metagenome is a single genome, the containment ANI approximates the standard ANI.
+2. If the metagenome is a collection of genomes, the containment ANI can be interpreted as a "nearest neighbour ANI". 
+3. If the metagenome is reads from a collection of genomes, sylph estimates an adjusted (containment) ANI that is the same as case 2. This is sylph's main methodological innovation. 
+
+## TSV Output
+
 Sylph outputs a TSV (tab-separated values) as follows.
 ```sh
 Sample_file   Genome_file   Taxonomic_abundance   Sequence_abundance   Adjusted_ANI   Eff_cov   ANI_5-95_percentile   Eff_lambda   Lambda_5-95_percentile   Median_cov   Mean_cov_geq1   Containment_ind   Naive_ANI   Contig_name
