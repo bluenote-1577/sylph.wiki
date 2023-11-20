@@ -43,7 +43,7 @@ Sample_file	Genome_file	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lamb
 
 ```
 
-The o157_reads.fastq is a "sample" containing only E. coli O157 with 1x coverage and 95% identity reads (i.e. 5% error). We found ANIs for each genome against our reads using the `contain` option. This can be interpreted as nearest-neighbour ANI searching for each genome within the database. 
+The o157_reads.fastq is a "sample" containing only E. coli O157 with 1x coverage and 95% identity reads (i.e. 5% error). We found ANIs for each genome against our reads using the `query` option. This can be interpreted as nearest-neighbour ANI searching for each genome within the database, i.e., "what is the highest ANI between the genomes in my sample and the reference genome?"
 
 1. The 3rd column gives the coverage adjusted ANI between the genome and this sample. **This is the main number you should care about**.
 2. The second last column is the Naive ANI -- what you would approximately get without sylph's statistical adjustment (i.e. if you used Mash or Sourmash).
@@ -60,7 +60,7 @@ test_files/e.coli-K12.fasta	99.39	100.00	98.09
 **test_files/e.coli-o157.fasta	98.14	98.09	100.00**
 ```
 
-So the ANIs should be 98.14, 98.09, and 100.0 for EC590, K12, and O157 respectively against the sample. As you can see, sylphs estimates are quite good and much more reasonable than the Naive ANI.  
+So the ANIs should be 98.14, 98.09, and 100.0 for EC590, K12, and O157 respectively against the sample. As you can see, Sylph's estimates are quite good and much more reasonable than the Naive ANI.  
 
 ### Taxonomic profiling vs ANI querying. What's the difference?
 
@@ -76,7 +76,7 @@ Sample_file	Genome_file	Taxonomic_abundance	Sequence_abundance	Adjusted_ANI	Eff_
 ../test_files/o157_reads.fastq	../test_files/e.coli-o157.fasta	100.0000	100.0000	99.73	0.360	99.61-99.91	0.360	0.33-0.38	1	1.187	6208/21899	96.02	NZ_CP017438.1 Escherichia coli O157:H7 strain 2159 chromosome, complete genome
 ```
 
-Notice the new `Sequence_abundance` and `Taxonomic_abundance` columns, which gives the relative abundances as a percentage. See https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8184642/ for how taxonomic and sequence abundance differ.
+Notice the new `Sequence_abundance` and `Taxonomic_abundance` columns, which give the relative abundances as a percentage. See https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8184642/ for how taxonomic and sequence abundance differ.
 
 There is only 1 genome in the sample, so it has 100% abundance. 
 
