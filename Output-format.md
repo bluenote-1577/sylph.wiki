@@ -8,7 +8,7 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 - Genome_file: the filename of the genome.
 - (*Not present for `query`*) Taxonomic_abundance: normalized taxnomic abundance as a percentage (i.e. not scaled by sequence length; same as MetaPhlAn)
 - (*Not present for `query`*) Sequence_abundance: normalized sequence abundance as a percentage (i.e. scaled by sequence length; same as Kraken)
-- Adjusted_ANI: nearest neighbour ANI.
+- Adjusted_ANI: adjusted containment ANI estimate.
     * If coverage adjustment is possible (cov is < 3x cov): returns coverage-adjusted ANI
     * If coverage is too low/high: returns Naive_ANI (see below)
 - Eff_cov/True_cov: an estimate of the effective, or if `-u` specified, the true coverage. **Always a decimal number.** 
@@ -22,5 +22,5 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 - Median_cov: median k-mer multiplicity for k-mers with >= 1 multiplicity.
 - Mean_cov_geq1: mean k-mer multiplicity for k-mers with >= 1 multiplicity.
 - Containment_ind: `int/int` showing the containment index (number of k-mers contained divided by total k-mers), e.g. `959/1053`.
-- Naive_ANI: nearest neighbour ANI without coverage adjustment.
+- Naive_ANI: containment ANI without coverage adjustment.
 - Contig_name: name of the first contig in the fast (or just the contig name for the -i option).
