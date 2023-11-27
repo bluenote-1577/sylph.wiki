@@ -35,3 +35,7 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 - Containment_ind: `int/int` showing the containment index (number of k-mers contained divided by total k-mers), e.g. `959/1053`.
 - Naive_ANI: containment ANI without coverage adjustment.
 - Contig_name: name of the first contig in the fast (or just the contig name for the -i option).
+
+## How do I get a taxonomic profile like MetaPhlAn?
+
+See the [manual outlined here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph).
