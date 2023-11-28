@@ -64,11 +64,11 @@ test_files/e.coli-K12.fasta	99.39	100.00	98.09
 
 So the ANIs should be 98.14, 98.09, and 100.0 for EC590, K12, and O157 respectively against the sample. As you can see, Sylph's estimates are quite good and much more reasonable than the Naive ANI.  
 
-### Taxonomic profiling vs ANI querying. What's the difference?
+### Profiling vs ANI querying. What's the difference?
 
 In the above example, notice that querying each E. coli genome gave a high ANI value. However, only one E. coli genome is present in the sample, not all three.
 
-Thus `sylph query` is not a taxonomic classifier. It does not tell you **what genomes** are in your sample, just **how close** your query genome is to the genomes within the sample. 
+Thus `sylph query` is not a **profiler**. It does not tell you **the abundance** of the genomes in your sample, just **how similar** your query genome is to the genomes within the sample. 
 
 To remove this redundancy, we can use the `sylph profile` instead. 
 
