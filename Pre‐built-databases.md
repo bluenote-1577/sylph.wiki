@@ -1,0 +1,19 @@
+## Pre-sketched databases
+
+We have some pre-sketched databases available for download below. 
+
+### Pre-sketched GTDB r214 database (85,202 genomes). Works with v0.3.0 - current
+
+1. `-c 200`, more sensitive database (10 GB): https://storage.googleapis.com/sylph-stuff/v0.3-c200-gtdb-r214.syldb
+2. `-c 1000` more efficient, less sensitive database (2 GB): https://storage.googleapis.com/sylph-stuff/v0.3-c1000-gtdb-r214.syldb
+
+### Pre-sketched IMG/VR4 database for high-confidence vOTU representatives (2,917,516 viral genomes). Works with v0.3.0 - current
+1. `-c 200` (2GB): https://storage.googleapis.com/sylph-stuff/imgvr_c200_v0.3.0.syldb
+
+### Other prokaryotic databases. 
+1. [OceanDNA](https://doi.org/10.1038/s41597-022-01392-5) catalogue of 8,466 ocean prokaryotic MAGs, `-c 200` (800 MB): https://storage.googleapis.com/sylph-stuff/OceanDNA-c200-v0.3.syldb
+2. [SMAG](https://www.nature.com/articles/s41467-023-43000-z) catalogue of soil 21,077 soil MAGs, `-c 200` (2.5 GB): https://storage.googleapis.com/sylph-stuff/SMAG-c200-v0.3.syldb
+
+### Eukaryotic databases. 
+1. 558 representative RefSeq fungi genomes, `-c 200` (700 MB): https://storage.googleapis.com/sylph-stuff/fungi-refseq-2023nov28-c200-v0.3.syldb
+2. 713 TARA Oceans eukaryotic MAGs/SAGs from [Delmont et al.](https://doi.org/10.1016/j.xgen.2022.100123), `-c 200` (900 MB): https://storage.googleapis.com/sylph-stuff/tara-eukmags-c200-v0.3.syldb
