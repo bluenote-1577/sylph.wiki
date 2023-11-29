@@ -1,5 +1,3 @@
-## Pre-sketched databases
-
 We have some pre-sketched databases available for download below. 
 
 ### Pre-sketched GTDB r214 database (85,202 genomes). 
