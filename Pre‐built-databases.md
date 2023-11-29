@@ -2,12 +2,12 @@
 
 We have some pre-sketched databases available for download below. 
 
-### Pre-sketched GTDB r214 database (85,202 genomes). Works with v0.3.0 - current
+### Pre-sketched GTDB r214 database (85,202 genomes). 
 
 1. `-c 200`, more sensitive database (10 GB): https://storage.googleapis.com/sylph-stuff/v0.3-c200-gtdb-r214.syldb
 2. `-c 1000` more efficient, less sensitive database (2 GB): https://storage.googleapis.com/sylph-stuff/v0.3-c1000-gtdb-r214.syldb
 
-### Pre-sketched IMG/VR4 database for high-confidence vOTU representatives (2,917,516 viral genomes). Works with v0.3.0 - current
+### Pre-sketched IMG/VR4 database for high-confidence vOTU representatives (2,917,516 viral genomes). 
 1. `-c 200` (2GB): https://storage.googleapis.com/sylph-stuff/imgvr_c200_v0.3.0.syldb
 
 ### Other prokaryotic databases. 
