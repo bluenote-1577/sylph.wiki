@@ -11,7 +11,7 @@ We have some pre-sketched databases available for download below.
 ### Other prokaryotic databases. 
 1. [OceanDNA](https://doi.org/10.1038/s41597-022-01392-5) catalogue of 8,466 ocean prokaryotic MAGs, `-c 200` (800 MB): https://storage.googleapis.com/sylph-stuff/OceanDNA-c200-v0.3.syldb
 2. [SMAG](https://www.nature.com/articles/s41467-023-43000-z) catalogue of soil 21,077 soil MAGs, `-c 200` (2.5 GB): https://storage.googleapis.com/sylph-stuff/SMAG-c200-v0.3.syldb
-3. [UHGG v2.0.1](https://www.ebi.ac.uk/metagenomics/genome-catalogues/human-gut-v2-0-1) catalogue of 289,232 gut MAGs. **Not dereplicated. Do not use for profiling.** `-c 200` (26 GB): https://storage.googleapis.com/sylph-stuff/uhgg_all_c200_v0.3.0.syldb. 
+3. [UHGG v2.0.1](https://www.ebi.ac.uk/metagenomics/genome-catalogues/human-gut-v2-0-1) catalogue of 289,232 gut genomes. **Not dereplicated. Do not use for profiling.** `-c 200` (26 GB): https://storage.googleapis.com/sylph-stuff/uhgg_all_c200_v0.3.0.syldb. 
 
 ### Eukaryotic databases. 
 1. 558 representative RefSeq fungi genomes, `-c 200` (700 MB): https://storage.googleapis.com/sylph-stuff/fungi-refseq-2023nov28-c200-v0.3.syldb
