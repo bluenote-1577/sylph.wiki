@@ -1,8 +1,9 @@
-We have some pre-sketched databases available for download below. They can be used simply as follows:
+We have some pre-sketched databases available for download below. 
 
+#### Example usage:
 ```sh
 wget https://storage.googleapis.com/sylph-stuff/v0.3-200-gtdb-r214.syldb
-sylph profile reads.fq v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
+sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 ```
 
 ### Pre-sketched GTDB r214 database (85,202 genomes). 
