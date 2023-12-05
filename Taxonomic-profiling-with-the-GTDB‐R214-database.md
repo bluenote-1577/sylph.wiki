@@ -97,8 +97,8 @@ To get a taxonomic profile, that is, a profile with taxonomic rank information, 
 Run the following commands:
 
 ```sh
-git clone https://github.com/bluenote-1577/sylph
-python sylph/scripts/sylph_to_taxprof.py -s results.tsv -m  sylph/scripts/gtdb_r214_metadata.tsv.gz -o prefix_
+git clone https://github.com/bluenote-1577/sylph-utils
+python sylph-utils/sylph_to_taxprof.py -s results.tsv -m  sylph-utils/gtdb_r214_metadata.tsv.gz -o prefix_
 ls prefix_mouse_1.fq.gz.sylphmpa
 ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
