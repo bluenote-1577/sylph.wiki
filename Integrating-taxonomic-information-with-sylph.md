@@ -26,13 +26,14 @@ There are four important columns:
 
 ## How to generate taxonomic outputs for the GTDB-R214 database
 
-sylph currently supports the GTDB-R214 dereplicated database (i.e. the 85,205 representative genomes) for taxonomic profiles: see https://gtdb.ecogenomic.org/. The pre-sketched version is available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
+sylph currently supports the GTDB-R214 dereplicated database (i.e. the 85,205 representative genomes) for taxonomic profiles and a few others: see the [sylph-utils](https://github.com/bluenote-1577/sylph-utils). The pre-sketched versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
-In the `sylph/scripts/` folder for the repository, the `sylph/scripts/sylph_to_taxprof.py` can be used as follows
+In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
 
 ```sh
+git clone https://github.com/bluenote-1577/sylph-utils
 sylph profile sample.sylsp gtdb-r214.syldb -o result.tsv
-python sylph/scripts/sylph_to_taxprof.py -s result.tsv -m sylph/scripts/gtdb_r214_metadata.tsv.gz
+python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/gtdb_r214_metadata.tsv.gz
 ls *.sylphmpa
 ```
 
