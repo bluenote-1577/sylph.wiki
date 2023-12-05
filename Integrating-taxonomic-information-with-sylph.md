@@ -1,4 +1,8 @@
-#### MetaPhlAn-like or CAMI-like outputs
+### [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
+
+The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) has some information for how to integrate taxonomy information into sylph's output. We describe in more detail below. 
+
+## MetaPhlAn-like or CAMI-like outputs
 
 sylph's default output can be combined with taxonomy information to give outputs like:
 
@@ -24,7 +28,7 @@ There are four important columns:
 3. `sequence_abundance`: the sequence abundance of the clade, i.e. the % of reads assigned
 4. `ANI`: this is `NA` except for at the strain level (`t__strain`). Otherwise it is sylph's ANI estimate. 
 
-## How to generate taxonomic outputs for the GTDB-R214 database
+### How to generate taxonomic outputs for the GTDB-R214 database
 
 sylph currently supports the GTDB-R214 dereplicated database (i.e. the 85,205 representative genomes) for taxonomic profiles and a few others: see the [sylph-utils](https://github.com/bluenote-1577/sylph-utils). The pre-sketched versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
