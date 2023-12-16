@@ -1,6 +1,6 @@
 ### [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
 
-The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) has some information for how to integrate taxonomy information into sylph's output. We describe in more detail below. 
+The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository has some information for how to integrate taxonomy information into sylph's output. We describe in more detail below. 
 
 ## MetaPhlAn-like or CAMI-like outputs
 
