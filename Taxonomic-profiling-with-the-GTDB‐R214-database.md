@@ -92,7 +92,7 @@ You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the 
 
 ## 4. Get a taxonomic profile
 
-To get a taxonomic profile, that is, a profile with taxonomic rank information, we need to integrate taxonomy information for GTDB with sylph's output. See https://github.com/bluenote-1577/sylph/wiki/MetaPhlAn-or-CAMI%E2%80%90like-output-with-the-GTDB-database for relevant information on how this works and how to integrate taxonomy information with databases other than GTDB-R214.
+To get a taxonomic profile, that is, a profile with taxonomic rank information, we need to integrate taxonomy information for GTDB with sylph's output. See https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph for relevant information on how this works and how to integrate taxonomy information with databases other than GTDB-R214.
 
 Run the following commands:
 
