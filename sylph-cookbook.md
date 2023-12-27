@@ -46,13 +46,15 @@ sylph sketch reads1.fq
 #### Creating a database of fasta files
 
 ```sh
-sylph sketch genomes/*.fa.gz -o database -t 50
+sylph sketch genomes/*.fa.gz -o database -t 50 -c 200
 # EQUIVALENT
 sylph sketch -g genomes/*.fa.gz -o database -t 50
 ```
 
 - fasta files are assumed to be genomes. All genomes are combined into a new file called `database.syldb`. 
 - `-t`: sketching can use many threads
+- `-c`: the **compression** parameter. Memory/runtime scale like `1/c`; higher `c` is faster but less sensitive at low coverage.
+-  Default `c = 200`. `-c` must be higher or equal for genomes than compared reads. 
 
 #### Creating a database of contigs or if genomes are all in one fasta file 
 ```sh
