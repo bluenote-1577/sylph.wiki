@@ -24,7 +24,7 @@ Sylph can **not**:
 
 The below figure summarizes sylph's main steps. 
 
-<img src='https://github.com/bluenote-1577/sylph/assets/12787948/04ff3385-a060-443d-940b-665a2a80a1ca' width=50%/>
+<img src='https://github.com/bluenote-1577/sylph/assets/12787948/04ff3385-a060-443d-940b-665a2a80a1ca' width=80%/>
 
 1. Reads and reference genomes are broken into **k-mers** using the `sylph sketch` option. k-mers are downsampled by a fraction of `c`, default = 200. 
 2. Using `sylph query` or `sylph profile`, the k-mers in each reference genome are checked against the k-mers in the reads. 
