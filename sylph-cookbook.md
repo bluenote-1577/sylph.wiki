@@ -92,6 +92,7 @@ sylph profile raw_reads.fq database.syldb
 ```
 
 - If you input fastas and fastqs into profile/query, sylph will sketch them and then use them. 
+- Parameters can be set in the `sylph profile` command for sketching. We recommend using `sylph sketch` instead, though, as there are more options. 
 
 #### Profiling small genomes such as viruses
 
