@@ -6,7 +6,7 @@ See the [README introduction](https://github.com/bluenote-1577/sylph?tab=readme-
 
 ## What can sylph do?
 
-- **Profile metagenomes**: sylph can calculate the abundances of genomes in a sample using a reference database. This is the same as MetaPhlAn. 
+- **Profile metagenomes**: sylph can calculate the abundances of genomes in a sample using a reference database. This is the same type of output as Kraken or MetaPhlAn. 
 - **Search genomes against metagenomes**: sylph can check if a genome is contained in your sample (e.g. is this _E. coli_ genome in my sample?). 
 - **ANI querying**: sylph can estimate the **average nucleotide identity** (ANI) of a reference genome to the genomes in your sample.
 - **Use custom reference databases**: Eukaryotes, viruses, and any collections of fasta files are ok. 
@@ -19,6 +19,7 @@ Sylph can **not**:
 - Find super low abundance genomes. Sylph requires > 0.01-0.05x coverage **at minimum** for bacterial genomes. All bacterial genomes need at least a few hundred short-reads.
 - Reliably find genomes at genus level or lower. If your sample is not well-characterized by the database, sylph may struggle. **Note**: this also applies to most profilers. 
 - Compare genomes to genomes, or compare metagenomes to metagenomes. 
+- Work with 16S data. 
 
 # How does sylph work?
 
