@@ -32,14 +32,15 @@ sylph sketch -1 *_1.fastq.gz -2 *_2.fastq.gz -d my_sketches -t 50
 #### Sketching single-end reads
 
 ```sh
-sylph sketch -r reads1.fq reads2.fa
-sylph sketch reads1.fq 
+sylph sketch -r reads1.fq reads2.fa -S sample1 sample2
+sylph sketch reads1.fq -S sample1
 
 # DON'T DO: sylph sketch reads.fa
 ```
 
 - `-r`: you can sketch many single-end reads at once. 
 - If  `-r` is not specified, fastq files are assumed to be reads. If fasta reads, *you must use -r*.
+- `-S`: (Optional) renames the sketches to `sample1.sylsp` and `sample2.sylsp` instead of `reads1.fq.sylsp` and `reads2.fa.sylsp`. 
 
 ## Database sketching options
 
