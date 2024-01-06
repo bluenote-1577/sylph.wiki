@@ -141,7 +141,7 @@ sylph profile contigs.syldb reads_1.paired.fq.sylsp -u --min-number-kmers 10 --r
 
 **Calculating coverage accurately** -- this scales the coverage to a true value, otherwise a consistent underestimate is output. Accurately *scaled* coverages may not be needed for some applications. 
 - `-u` is needed to estimate the true coverage. If you do not use `-u`, you'll get the effective coverage instead, which is smaller.
-- `--read-len` is needed for small reads. If 2x150bp reads, `--read-len` is 150.
+- `--read-len` is needed for small reads. If 2x150bp reads, `--read-len` is 150. (**Removed in v0.5 -- automatically detected instead now**)
 - `--read-seq-id` set to 99 for reads with 99% accuracy. You can omit this (see above). If you are calculating reads from multiple samples, setting read-seq-id to be constant across your batch is preferable. 
 
 **IMPORTANT FOR SMALL CONTIGS**
