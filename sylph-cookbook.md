@@ -109,6 +109,8 @@ sylph profile *.sylsp *.syldb -t 50 --min-number-kmers 20 -o results.tsv
 **IMPORTANT FOR SMALL GENOMES**
 - `--min-number-kmers` states the minimum number of k-mers needed for sylph to output a result. This is (approximately) the contig length divided by `-c`. With default settings, `--min-number-kmers 10` can work with contigs ~2500 bp. For smaller contigs, consider `-c 100`. 
 
+Notes:
+
 - Sketch viruses at `-c 100`, reads at `-c 100`, but genomes at `-c 200`. sylph actually runs without issues if the -c for all genomes is >= the -c for reads, which is a useful technique. 
 - Sketching smaller genomes with smaller `-c` is preferable. 
 - Be sure to set `--min-num-kmers` to smaller than default (50) if you care about outputting results for small genomes. 
