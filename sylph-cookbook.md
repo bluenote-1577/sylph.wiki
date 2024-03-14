@@ -26,8 +26,8 @@ sylph sketch -1 *_1.fastq.gz -2 *_2.fastq.gz -d my_sketches -t 50
 ```
 
 - `-1/-2`: Input the first and second paired-end reads; can be gzipped. 
-- `-t`: parallelized sketching over the samples. Each sample uses 1 thread, but e.g. 5 samples would use 5 threads. 
-- `-d`: all read sketches are output to a new folder called `my_sketches` with `.sylsp` suffixes. The folder will be created if it is not present
+- `-t`: parallelized sketching over the samples. Each sample uses 1 thread: e.g. 5 samples would use 5 threads. 
+- `-d`: all read sketches are output to a new folder called `my_sketches` with `.sylsp` suffixes. The folder will be created if it is not present.
 
 #### Sketching single-end reads
 
@@ -55,7 +55,7 @@ sylph sketch -g genomes/*.fa.gz -o database -t 50
 - fasta files are assumed to be genomes. All genomes are combined into a new file called `database.syldb`. 
 - `-t`: sketching can use many threads
 - `-c`: the **compression** parameter. Memory/runtime scale like `1/c`; higher `c` is faster but less sensitive at low coverage.
--  Default `c = 200`. `-c` must be higher or equal for genomes than compared reads. 
+-  Default `c = 200`. The `-c` for genomes must be than >= the `-c` for reads (strict > is allowed) 
 
 #### Creating a database of contigs or if genomes are all in one fasta file 
 ```sh
