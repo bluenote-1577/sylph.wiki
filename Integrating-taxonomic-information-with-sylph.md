@@ -8,7 +8,7 @@ sylph's default output can be combined with taxonomy information to give outputs
 
 ```
 #SampleID       biofilm_reads/SRR24442552_1.fastq.gz
-#clade_name     relative_abundance      sequence_abundance      ANI (if strain-level)
+clade_name     relative_abundance      sequence_abundance      ANI (if strain-level)
 d__Bacteria     99.99999999999997       3.4775000000000014      NA
 d__Bacteria|p__Actinomycetota   1.7266  0.0414  NA
 d__Bacteria|p__Actinomycetota|c__Acidimicrobiia 1.3727  0.0313  NA
