@@ -2,8 +2,6 @@
 
 Sylph is an **extremely fast and memory efficient** program for profiling and searching metagenomic samples against databases. It is 10-100x faster than other popular software such as MetaPhlAn or Kraken and more memory efficient too. 
 
-See the [README introduction](https://github.com/bluenote-1577/sylph?tab=readme-ov-file#introduction) for more information.
-
 ## What can sylph do?
 
 - **Profile metagenomes**: sylph can calculate the abundances of genomes in a sample using a reference database. This is the same type of output as Kraken or MetaPhlAn. 
