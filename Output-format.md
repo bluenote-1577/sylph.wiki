@@ -1,15 +1,3 @@
-## Note on containment ANI
-
-In sylph, ANI implicitly means **containment ANI** between a genome and a metagenome. 
-
-Containment ANI is calculated from the number of k-mers in a reference genome contained in a metagenome. 
-
-1. If the "metagenome" is a _single genome_, the containment ANI approximates the standard ANI. 
-2. If the "metagenome" is a _collection of genomes_, the containment ANI can be interpreted as a "nearest neighbour ANI". 
-3. **(profiling)**: If the metagenome is _reads from a collection of genomes_, sylph estimates an adjusted (containment) ANI that is the same as case 2 _with a statistical model_. This is sylph's main methodological innovation. 
-
-Note: containment ANI lightly overestimates the true ANI. See Supplementary Figures in our paper. 
-
 ## TSV Output
 
 Sylph outputs a TSV (tab-separated values) as follows.
@@ -37,8 +25,21 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 - Mean_cov_geq1: mean k-mer multiplicity for k-mers with >= 1 multiplicity.
 - Containment_ind: `int/int` showing the containment index (number of k-mers contained divided by total k-mers), e.g. `959/1053`.
 - Naive_ANI: containment ANI without coverage adjustment.
+- (*Not present for `query`; since v0.6.0*) kmers_reassigned: the number of k-mers reassigned away from the genome. 
 - Contig_name: name of the first contig in the fast (or just the contig name for the -i option).
 
 ## How do I get a taxonomic profile like MetaPhlAn?
 
 See the [manual outlined here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph).
+
+## Note on containment ANI
+
+In sylph, ANI implicitly means **containment ANI** between a genome and a metagenome. 
+
+Containment ANI is calculated from the number of k-mers in a reference genome contained in a metagenome. 
+
+1. If the "metagenome" is a _single genome_, the containment ANI approximates the standard ANI. 
+2. If the "metagenome" is a _collection of genomes_, the containment ANI can be interpreted as a "nearest neighbour ANI". 
+3. **(profiling)**: If the metagenome is _reads from a collection of genomes_, sylph estimates an adjusted (containment) ANI that is the same as case 2 _with a statistical model_. This is sylph's main methodological innovation. 
+
+Note: containment ANI lightly overestimates the true ANI. See Supplementary Figures in our paper. 
