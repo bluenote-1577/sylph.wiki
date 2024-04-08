@@ -12,7 +12,7 @@ In this tutorial, we will use sylph to perform
 
 ### Option 1. Download pre-sketched database
 
-Download the pre-sketched (i.e., indexed) GTDB-R214 database [provided here](https://github.com/bluenote-1577/sylph#pre-sketched-databases). For example,
+Download the pre-sketched (i.e., indexed) GTDB-R214 database [provided here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases). For example,
 
 ```sh
 wget https://storage.googleapis.com/sylph-stuff/v0.3-c1000-gtdb-r214.syldb -O gtdb_database.syldb
