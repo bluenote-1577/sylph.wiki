@@ -1,10 +1,25 @@
-### [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
+## [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
 
-The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository has some information for how to integrate taxonomy information into sylph's output. We describe in more detail below. 
+The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
+
+## How to generate profiles with taxonomic information with sylph-utils
+
+By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 taxonomy for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README) The pre-sketched versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
+
+In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
+
+```sh
+git clone https://github.com/bluenote-1577/sylph-utils
+sylph profile sample.sylsp gtdb-r214.syldb -o result.tsv
+python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/gtdb_r214_metadata.tsv.gz
+ls *.sylphmpa
+```
+
+The script `sylph_to_taxprof.py` requires Python and pandas. The `gtdb_r214_metadata.tsv.gz` file links the GTDB taxonomy to each genome. It groups all the results by sample name and outputs a file called `sample.sylphmpa` with the format shown below.  
 
 ## MetaPhlAn-like or CAMI-like outputs
 
-sylph's default output can be combined with taxonomy information to give outputs like:
+`*.sylphmpa` files look like this: 
 
 ```
 #SampleID       biofilm_reads/SRR24442552_1.fastq.gz
@@ -28,20 +43,6 @@ There are four important columns:
 3. `sequence_abundance`: the sequence abundance of the clade, i.e. the % of reads assigned
 4. `ANI`: this is `NA` except for at the strain level (`t__strain`). Otherwise it is sylph's ANI estimate. 
 
-### How to generate taxonomic outputs for the GTDB-R214 database
-
-sylph currently supports the GTDB-R214 dereplicated database (i.e. the 85,205 representative genomes) for taxonomic profiles and a few others: see the [sylph-utils](https://github.com/bluenote-1577/sylph-utils). The pre-sketched versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
-
-In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
-
-```sh
-git clone https://github.com/bluenote-1577/sylph-utils
-sylph profile sample.sylsp gtdb-r214.syldb -o result.tsv
-python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/gtdb_r214_metadata.tsv.gz
-ls *.sylphmpa
-```
-
-The script `sylph_to_taxprof.py` requires Python and pandas. It groups all of your results by sample name and then outputs a file called `sample.sylphmpa` with the above format for each sample. The `gtdb_r214_metadata.tsv.gz` file links the GTDB taxonomy to each genome. 
 
 ## Custom taxonomies and how it works
 
