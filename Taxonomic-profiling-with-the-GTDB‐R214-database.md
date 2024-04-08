@@ -89,7 +89,7 @@ You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the 
 
 ## 4. Get a taxonomic profile
 
-To get a taxonomic profile, that is, a profile with taxonomic rank information, we need to integrate taxonomy information for GTDB with sylph's output. See https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph for relevant information on how this works and how to integrate taxonomy information with databases other than GTDB-R214.
+Sylph's TSV output has no taxonomic information, only genome information. To get a taxonomic profile with ranks, we integrate GTDB's taxonomy with sylph's output. [See here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph) for information on how this works and how to customize taxonomy/databases.
 
 Run the following commands:
 
@@ -100,12 +100,12 @@ ls prefix_mouse_1.fq.gz.sylphmpa
 ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
 
-Briefly, the python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`), for each sample in the results file, outputs a new file called `prefix_MYSAMPLENAME.sylphmpa`. Investigating one file gives the following:
+The python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`). The script outputs a new file called `prefix_MYSAMPLENAME.sylphmpa` for each sample in the results file. Investigating one file gives the following:
 
 ```
 head -n 20 prefix_mouse_1.fq.sylphmpa                                                                                        (taxprof) 
 #SampleID	mouse_1.fq
-#clade_name	relative_abundance	sequence_abundance	ANI (if strain-level)
+clade_name	relative_abundance	sequence_abundance	ANI (if strain-level)
 d__Bacteria	100.00010000000002	99.99999999999999	NA
 d__Bacteria|p__Bacillota	24.640800000000002	18.712699999999998	NA
 d__Bacteria|p__Bacillota_A	47.333499999999994	52.5969	NA
@@ -126,12 +126,12 @@ d__Bacteria|p__Bacillota_A|c__Clostridia|o__Lachnospirales|f__Lachnospiraceae|g_
 d__Bacteria|p__Bacillota_A|c__Clostridia|o__Lachnospirales|f__Lachnospiraceae|g__1XD42-69|s__1XD42-69|t__GCA_910589105.1	4.1703	4.1626	97.47
 ```
 
-This file is a taxonomic profile similar to what MetaPhlAn outputs. Each taxonomic rank has an associated taxonomic or sequence abundance. Basically, taxonomic abundance normalizes by genome sizes, whereas sequence abundance is the % of reads assigned to a taxonomic rank. 
+This file is a taxonomic profile similar to what MetaPhlAn outputs. Each taxonomic rank has an associated taxonomic or sequence abundance. Taxonomic abundance normalizes by genome sizes, whereas sequence abundance is the % of reads assigned to a taxonomic rank. 
 
 Note that the `t__GCA_...` ranks, which are strain/genome-level ranks, have an associated ANI output. The other ranks do not. 
 
 ## 5. Conclusion
 
-We have just shown how sylph can do multi-sample profiling against the GTDB-R214 database very efficiently, while giving ANI information as well. 
+We have just shown how sylph can do multi-sample profiling against the GTDB-R214 database very efficiently while giving ANI information as well. 
 
 To do taxonomic profiling with other databases, see https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph.  Alternatively, consider just analyzing sylph's resulting TSV file; it contains some useful information not present in the taxonomic profile. 
