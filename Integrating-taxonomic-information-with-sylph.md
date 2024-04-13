@@ -4,7 +4,7 @@ The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository conta
 
 ## How to generate profiles with taxonomic information with sylph-utils
 
-By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 taxonomy for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README) The pre-sketched versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
+By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 taxonomy for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
 In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
 
@@ -36,6 +36,8 @@ d__Bacteria|p__Actinomycetota|c__Acidimicrobiia|o__Acidimicrobiales|f__Ilumatoba
 ....
 ```
 
+This is a TSV file, but rows prefixed with `#` are comments. 
+
 There are four important columns:
 
 1. `clade_name`: A string like `d__Bacteria|p__Actinomycetota|c__Acidimicrobiia|o__Acidimicrobiales|f__Ilumatobacteraceae` that describes the clade. `t__STRAIN` represents the exact genome identifier. 
@@ -43,6 +45,7 @@ There are four important columns:
 3. `sequence_abundance`: the sequence abundance of the clade, i.e. the % of reads assigned
 4. `ANI`: this is `NA` except for at the strain level (`t__strain`). Otherwise it is sylph's ANI estimate. 
 
+**Hint**: You can read `.sylphmpa` files in python like `pd.read_csv('output.sylphmpa',sep='\t', comment='#')`.
 
 ## Custom taxonomies and how it works
 
