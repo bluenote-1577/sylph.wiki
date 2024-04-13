@@ -44,6 +44,6 @@ Containment ANI is calculated from the number of k-mers in a reference genome co
 
 1. If the "metagenome" is a _single genome_, the containment ANI approximates the standard ANI. 
 2. If the "metagenome" is a _collection of genomes_, the containment ANI can be interpreted as a "nearest neighbour ANI". 
-3. **(profiling)**: If the metagenome is _reads from a collection of genomes_, sylph estimates an adjusted (containment) ANI that is the same as case 2 _with a statistical model_. This is sylph's main methodological innovation. 
+3. **(profiling)**: If the metagenome is _reads from a collection of genomes_, sylph estimates an adjusted (containment) ANI that is the same as case 2 _with a statistical model_. 
 
-Note: containment ANI lightly overestimates the true ANI. See Supplementary Figures in our paper. 
+Note: containment ANI slightly overestimates the true ANI. See Supplementary Figures in our paper. 
