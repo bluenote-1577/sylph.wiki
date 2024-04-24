@@ -4,7 +4,9 @@ The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository conta
 
 ## How to generate profiles with taxonomic information with sylph-utils
 
-By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 taxonomy for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
+#### April 24 2024 update: GTDB-R220 now available! Repositories/pre built databases updated. 
+
+By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
 In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
 
