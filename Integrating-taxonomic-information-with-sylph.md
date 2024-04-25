@@ -2,9 +2,9 @@
 
 The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
 
-## How to generate profiles with taxonomic information with sylph-utils
+#### April 24 2024 update: GTDB-R220 is now available with 35% more species than GTDB-R214! Repositories/pre built databases updated. 
 
-#### April 24 2024 update: GTDB-R220 now available! Repositories/pre built databases updated. 
+## How to generate profiles with taxonomic information with sylph-utils
 
 By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
