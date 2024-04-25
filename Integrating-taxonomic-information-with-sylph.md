@@ -2,22 +2,20 @@
 
 The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
 
-#### April 24 2024 update: GTDB-R220 is now available with 35% more species than GTDB-R214! Repositories/pre built databases updated. 
-
 ## How to generate profiles with taxonomic information with sylph-utils
 
-By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R214 for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
+By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R220/R214 for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
 In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
 
 ```sh
 git clone https://github.com/bluenote-1577/sylph-utils
-sylph profile sample.sylsp gtdb-r214.syldb -o result.tsv
-python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/gtdb_r214_metadata.tsv.gz
+sylph profile sample.sylsp gtdb-r220-c200-dbv1.syldb -o result.tsv
+python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/gtdb_r220_metadata.tsv.gz
 ls *.sylphmpa
 ```
 
-The script `sylph_to_taxprof.py` requires Python and pandas. The `gtdb_r214_metadata.tsv.gz` file links the GTDB taxonomy to each genome. It groups all the results by sample name and outputs a file called `sample.sylphmpa` with the format shown below.  
+The script `sylph_to_taxprof.py` requires Python and pandas. The `gtdb_r220_metadata.tsv.gz` file links the GTDB taxonomy to each genome. It groups all the results by sample name and outputs a file called `sample.sylphmpa` with the format shown below.  
 
 ## MetaPhlAn-like or CAMI-like outputs
 
@@ -53,9 +51,9 @@ There are four important columns:
 
 The `sylph_to_taxprof.py` file is quite simple. If you're serious about using a new taxonomy, it should be short enough to read. 
 
-Briefly: the `gtdb_r214_metadata.tsv` file (can be gzipped or not) specified by the `-m` option is a file with two columns. The first column is the name of your fasta file, and the second column is a taxonomy string that looks like `d__Archaea;p__Methanobacteriota_B;c__Thermococci;o__Thermococcales;f__Thermococcaceae;g__Thermococcus_A;s__Thermococcus_A alcaliphilus`.
+Briefly: the `gtdb_r220_metadata.tsv` file (can be gzipped or not) specified by the `-m` option is a file with two columns. The first column is the name of your fasta file, and the second column is a taxonomy string that looks like `d__Archaea;p__Methanobacteriota_B;c__Thermococci;o__Thermococcales;f__Thermococcaceae;g__Thermococcus_A;s__Thermococcus_A alcaliphilus`.
 
-Let's say you want to add genome1.fa and genome2.fa, two new MAGs not in the GTDB database, to the GTDB taxonomy. You can change the `gtdb_r214_metadata.tsv` file, to look like this by appending two new lines:
+Let's say you want to add genome1.fa and genome2.fa, two new MAGs not in the GTDB database, to the GTDB taxonomy. You can change the `gtdb_r220_metadata.tsv` file, to look like this by appending two new lines:
 
 ```
 ...
@@ -67,4 +65,4 @@ genome2.fa d__Bacteria;(...);g__My_genus_name;s__My species name2`
 ```
 and use it for the `-m` option in the python script. Don't add the `t__STRAIN` line; the script does it automatically. 
 
-**READ IF USING REFSEQ OR NEW GTDB GENOMES**: **If '_genomic' is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1_ASM286364v1", instead of the whole file name in the first column.**
+**READ IF USING REFSEQ/GENBANK OR NEW GTDB GENOMES**: **If '_genomic' is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1_ASM286364v1", instead of the whole file name in the first column.**
