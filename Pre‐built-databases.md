@@ -11,7 +11,7 @@ sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 ### GTDB r220 database (113,104 species representative genomes) -  24th April, 2024 
 
 1. `-c 200`, more sensitive database (13.1 GB): https://storage.googleapis.com/sylph-stuff/gtdb-r220-c200-dbv1.syldb
-2. `-c 1000` more efficient, less sensitive database (2.6 GB): https://storage.googleapis.com/sylph-stuff/gtdb-r220-c200-dbv1.syldb
+2. `-c 1000` more efficient, less sensitive database (2.6 GB): https://storage.googleapis.com/sylph-stuff/gtdb-r220-c1000-dbv1.syldb
 
 ### GTDB r214 database (85,202 species representative genomes) - 28th April, 2023
 
