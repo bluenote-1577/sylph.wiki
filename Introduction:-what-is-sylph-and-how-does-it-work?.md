@@ -6,7 +6,7 @@ Sylph is an **extremely fast and memory efficient** program for profiling and se
 
 - **Profile metagenomes**: sylph can calculate the abundances of genomes in a sample using a reference database. This is the same type of output as Kraken or MetaPhlAn. 
 - **Search genomes against metagenomes**: sylph can check if a genome is contained in your sample (e.g. is this _E. coli_ genome in my sample?). 
-- **ANI querying**: sylph can estimate the **average nucleotide identity** (ANI) of a reference genome to the genomes in your sample.
+- **ANI querying**: sylph can estimate the **containment average nucleotide identity** (ANI) of a reference genome to the genomes in your sample.
 - **Use custom reference databases**: Eukaryotes, viruses, and any collections of fasta files are ok. 
 - **Long-reads are usable**: sylph is _primarily optimized for short-reads_, but it can utilize nanopore or PacBio reads with high precision. 
 - **Calculate coverage**: sylph can estimate the coverage (not just the abundance) of genomes in your database. 
