@@ -61,6 +61,17 @@ We now have two sets of paired-reads. For paired-end reads, sylph must sketch th
 sylph sketch -1 *mouse_1.fq.gz -2 *mouse_2.fq.gz 
 ```
 
+----
+
+### UPDATE (sylph version >= v0.6)
+
+Since sylph v0.6, direct profiling of paired-end reads without sketching is possible:
+```sh
+sylph profile -1 *_1.fq.gz -2 *_2.fq.gz gtdb_database.syldb -t 10 -o results.tsv
+```
+
+----
+
 **sylph can sketch multiple samples at once.** This allows for multi-threaded sketching and is more efficient.
 
 This outputs two files called `mouse_1.fq.gz.paired.sylsp` and `B-mouse_1.fq.gz.paired.sylsp`. The `paired` indicates the sketch was created with the `-1,-2` options, and the `sylsp` indicates that it is indexed. 
@@ -76,6 +87,7 @@ sylph profile *mouse_1.fq.gz.paired.sylsp gtdb_database.syldb -t 10 -o results.t
 ```
 
 This uses 10 threads to profile the metagenome against our database into a file called `results.tsv`. 
+
 
 Inspecting the `results.tsv` file gives:
 
@@ -109,10 +121,15 @@ ls prefix_mouse_1.fq.gz.sylphmpa
 ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
 
-The python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`). The script outputs a new file called `prefix_MYSAMPLENAME.sylphmpa` for each sample in the results file. Investigating one file gives the following:
+The python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`). 
+
+**IMPORTANT**: `-m`'s metadata file must correspond to database used. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 metadata file. 
+
+
+The script outputs a new file called `prefix_MYSAMPLENAME.sylphmpa` for each sample in the results file. Investigating one file gives the following:
 
 ```
-head -n 20 prefix_mouse_1.fq.sylphmpa                                                                                        (taxprof) 
+head -n 20 prefix_mouse_1.fq.sylphmpa                                                                                       
 #SampleID	mouse_1.fq
 clade_name	relative_abundance	sequence_abundance	ANI (if strain-level)
 d__Bacteria	100.00010000000002	99.99999999999999	NA
