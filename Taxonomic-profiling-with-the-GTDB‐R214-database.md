@@ -1,18 +1,21 @@
-In this tutorial, we will use sylph to perform 
+In this tutorial, we will use sylph to do
 
 1. Multi-sample prokaryotic metagenomic profiling with the GTDB-R214 database 
 2. output a taxonomic output like MetaPhlAn. 
-
-### UPDATE: 24th April, 2024 - GTDB r220 database (113,104 species representative genomes) released!
-
-This tutorial uses the GTDB-R214 database, an older database. A new GTDB version (R220) is now out, with 35% more genomes. 
-
-Refer to the [pre-built databases](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases) and [updated metadata files](https://github.com/bluenote-1577/sylph-utils) to swap out the R214 database with R220 during this tutorial. 
 
 ### Requirements:
 
 1. [sylph](https://github.com/bluenote-1577/sylph) is installed.
 2. Python3 is installed with pandas
+
+
+### UPDATE (24th April, 2024) - GTDB r220 database (113,104 species representative genomes) released!
+
+This tutorial uses the GTDB-R214 database, an older database. A new GTDB version (R220) is now out, with 35% more genomes. 
+
+Refer to the [pre-built databases](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases) and [updated metadata files](https://github.com/bluenote-1577/sylph-utils) to swap out the R214 database with R220 during this tutorial. 
+
+------------------
 
 ## 1. Download the GTDB-R214 database. 
 
