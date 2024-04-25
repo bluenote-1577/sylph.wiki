@@ -1,4 +1,4 @@
-We have some pre-sketched databases available for download below. All databases work from version 0.3.x onwards. 
+Pre-sketched databases available for download below. All databases work from version 0.3.x onwards. 
 
 #### Example usage:
 ```sh
