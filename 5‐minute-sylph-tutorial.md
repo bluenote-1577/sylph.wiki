@@ -86,4 +86,4 @@ There is only 1 genome in the sample, so it has 100% abundance.
 
 ### Real profiling against a database
 
-See the [tutorial here](https://github.com/bluenote-1577/sylph/wiki/Taxonomic-profiling-with-the-GTDB%E2%80%90R214-database) to learn how to profile against the GTDB database, an actual database of 85,205 genomes prokaryotic genomes. 
+See the [tutorial here](https://github.com/bluenote-1577/sylph/wiki/Taxonomic-profiling-with-the-GTDB%E2%80%90R214-database) to learn how to profile against the GTDB database, an actual database of > 50,000 genomes prokaryotic genomes. 
