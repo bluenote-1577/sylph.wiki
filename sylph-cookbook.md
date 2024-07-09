@@ -120,7 +120,9 @@ Notes:
 
 #### Estimating percentage of unknown reads
 
-sylph can estimate the percentage of your reads that are not classified or unknown. While sylph does not classify reads directly, it can see how many genomes are detected vs how many reads you have. 
+sylph can estimate the percentage of your reads that are not classified or unknown. This can be interpreted as the percentage of reads not present in the database at genus (or higher) level. 
+
+Sylph does not classify reads directly but estimates this percentage from the lengths and coverages of detected genomes.  
 
 ```sh
 sylph profile -u database.syldb sample.sylsp -o results_with_unknown.tsv
