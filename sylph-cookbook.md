@@ -140,6 +140,9 @@ This estimate works well for metagenomes that are (1) not too complex, e.g. huma
 
 #### Estimating coverage for contigs
 
+> [!TIP]
+> We have developed a new method called [fairy](https://github.com/bluenote-1577/fairy) for calculating contig coverages quickly. Consider using fairy instead of sylph for this task, especially if you want to bin contigs. 
+
 ```sh
 sylph sketch -i contigs.fa -o contigs -1 reads_1.fq -2 reads_2.fq
 sylph profile contigs.syldb reads_1.paired.fq.sylsp -u --min-number-kmers 10 --read-len 150 --read-seq-id 99 -o results.tsv 
