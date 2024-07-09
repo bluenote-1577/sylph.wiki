@@ -11,7 +11,7 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 - **Genome_file**: the filename of the detected genome.
 - **Taxonomic_abundance**: normalized taxonomic abundance as a percentage. Coverage-normalized - same as MetaPhlAn abundance
      * *Not present for `sylph query`*
-- **Sequence_abundance**: normalized sequence abundance as a percentage. The "number of reads" assigned to each genome - same as Kraken abundance
+- **Sequence_abundance**: normalized sequence abundance as a percentage. The "percentage of reads" assigned to each genome - same as Kraken abundance
      * *Not present for `sylph query`*
 - **Adjusted_ANI**: adjusted containment ANI estimate.
     * If coverage adjustment is possible (cov is < 3x cov): returns coverage-adjusted ANI
