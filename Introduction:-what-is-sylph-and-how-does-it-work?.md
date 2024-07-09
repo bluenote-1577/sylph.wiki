@@ -16,8 +16,8 @@ Sylph can **not**:
 - Map reads. Unlike Kraken, sylph does not classify every read. 
 - Find super low abundance genomes. Sylph requires > 0.01-0.05x coverage **at minimum** for bacterial genomes. All bacterial genomes need at least a few hundred short-reads.
 - Reliably find genomes at genus level or higher (if it is not present at species level). If your sample is not well-characterized by the database, sylph may struggle. **Note**: this also applies to most profilers. 
-- Compare genomes to genomes, or compare metagenomes to metagenomes. 
-- Work with 16S data. 
+- Compare genomes to genomes / compare metagenomes to metagenomes / compare contigs to gneomes 
+- Work with 16S / ITS data 
 
 # How does sylph work?
 
