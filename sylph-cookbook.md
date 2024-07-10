@@ -109,20 +109,15 @@ sylph sketch -c 100 read.fq
 sylph profile *.sylsp *.syldb -t 50 --min-number-kmers 20 -o results.tsv
 ```
 
-**IMPORTANT FOR SMALL GENOMES**
-- `--min-number-kmers` states the minimum number of k-mers needed for sylph to output a result. This is (approximately) the contig length divided by `-c`. With default settings, `--min-number-kmers 10` can work with contigs ~2500 bp. For smaller contigs, consider `-c 100`. 
-
 Notes:
 
 - Sketch viruses at `-c 100`, reads at `-c 100`, but genomes at `-c 200`. sylph actually runs without issues if the -c for all genomes is >= the -c for reads, which is a useful technique. 
 - Sketching smaller genomes with smaller `-c` is preferable. 
 - Be sure to set `--min-num-kmers` to smaller than default (50) if you care about outputting results for small genomes. 
 
-#### Estimating percentage of unknown reads
+#### Estimating percentage of unknown reads in database
 
-sylph can estimate the percentage of your reads that are not classified or unknown. This can be interpreted as the percentage of reads not present in the database at genus (or higher) level. 
-
-Sylph does not classify reads directly but estimates this percentage from the lengths and coverages of detected genomes.  
+Sylph can estimate the percentage of your reads that are present at the species level using the `-u` or `---estimate-unknown` option. Sylph does not classify reads directly but estimates this percentage from the lengths and coverages of detected genomes.  
 
 ```sh
 sylph profile -u database.syldb sample.sylsp -o results_with_unknown.tsv
@@ -131,14 +126,16 @@ sylph profile -u database.syldb sample.sylsp -o results_with_unknown.tsv
 sylph profile -u --read-seq-id 99.1 database.syldb sample.sylsp -o results_with_unknown.tsv
 ```
 
-- `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads. 
+> [!IMPORTANT]
+> #### Important notes for estimating unknown percentage
+> `-u` needs the percent identity of your sequences (i.e. 100 - error percent). You can supply a `--read-seq-id`, e.g. 99-99.9 works fine for Illumina reads. 
+> If you do not provide `--read-seq-id`, `-u` will estimate sequence identity. 
+> This estimate works well for metagenomes that are (1) not too complex, e.g. host-associated metagenomes, and (2) > 1GB sequencing depth. 
+>
+> For Soil/Ocean, i.e. complex metagenomes, and low sequencing depth this estimate does not work well. You could set `--read-seq-id` to something like 99.5 instead. For short reads, sylph v0.6 automatically sets `--read-seq-id` to 99.5 if median k-mer depth is < 3. 
 
-#### Important notes for estimating unknown percentage
-
-`-u` needs the percent identity of your sequences. You can supply a `--read-seq-id`, e.g. 99-99.5 works fine for Illumina reads. If you do not, `-u` will estimate sequence identity. 
-
-This estimate works well for metagenomes that are (1) not too complex, e.g. human microbiomes and even gut and (2) > 1GB sequencing depth. 
- For Soil/Ocean, very complex metagenomes, and low depth this estimate does not work well, and you should set `--read-seq-id` to something like 99 instead. 
+> [!NOTE]
+> `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads. 
 
 #### Estimating coverage for contigs
 
