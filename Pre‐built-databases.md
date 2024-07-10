@@ -34,6 +34,6 @@ sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 1. 558 representative RefSeq fungi genomes, `-c 200` (700 MB): https://storage.googleapis.com/sylph-stuff/fungi-refseq-2023nov28-c200-v0.3.syldb
 2. 713 TARA Oceans eukaryotic MAGs/SAGs from [Delmont et al.](https://doi.org/10.1016/j.xgen.2022.100123), `-c 200` (900 MB): https://storage.googleapis.com/sylph-stuff/tara-eukmags-c200-v0.3.syldb
 
-#### Taxonomy usage:
+# Taxonomy usage:
 
 Some of the databases have associated taxonomies that sylph can utilize. See https://github.com/bluenote-1577/sylph-utils for more information.
