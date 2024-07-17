@@ -27,7 +27,7 @@ sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 
 ## Viral databases
 
-### Pre-sketched IMG/VR4 database for high-confidence vOTU representatives (2,917,516 viral genomes). 
+### Pre-sketched IMG/VR4.1 database for high-confidence vOTU representatives (2,917,516 viral genomes). 
 1. `-c 200` (2GB): https://storage.googleapis.com/sylph-stuff/imgvr_c200_v0.3.0.syldb
 
 ## Eukaryotic databases. 
