@@ -135,7 +135,7 @@ sylph profile -u --read-seq-id 99.1 database.syldb sample.sylsp -o results_with_
 > For Soil/Ocean, i.e. complex metagenomes, and low sequencing depth this estimate does not work well. You could set `--read-seq-id` to something like 99.5 instead. For short reads, sylph v0.6 automatically sets `--read-seq-id` to 99.5 if median k-mer depth is < 3. 
 
 > [!NOTE]
-> `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads. 
+> `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads **and** it changes the `Eff_cov` column to `True_cov` by recalibrating the effective coverage (`Eff_cov`) to a true coverage (`True_cov`).
 
 #### Estimating coverage for contigs
 
