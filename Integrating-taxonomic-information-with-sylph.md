@@ -4,18 +4,18 @@ The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository conta
 
 ## How to generate profiles with taxonomic information with sylph-utils
 
-By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating the GTDB-R220/R214 for taxonomic profiles (and a few others; see [sylph-utils's](https://github.com/bluenote-1577/sylph-utils) README). The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
+By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating a few major genome databases for taxonomic profiles. The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
 In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, the `sylph_to_taxprof.py` script can be used as follows
 
 ```sh
 git clone https://github.com/bluenote-1577/sylph-utils
 sylph profile sample.sylsp gtdb-r220-c200-dbv1.syldb -o result.tsv
-python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/gtdb_r220_metadata.tsv.gz
+python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz
 ls *.sylphmpa
 ```
 
-The script `sylph_to_taxprof.py` requires Python and pandas. The `gtdb_r220_metadata.tsv.gz` file links the GTDB taxonomy to each genome. It groups all the results by sample name and outputs a file called `sample.sylphmpa` with the format shown below.  
+The `gtdb_r220_metadata.tsv.gz` file links the GTDB taxonomy to each genome. It groups all the results by sample name and outputs a file called `sample.sylphmpa` with the format shown below.  
 
 ## MetaPhlAn-like or CAMI-like outputs
 
@@ -36,16 +36,20 @@ d__Bacteria|p__Actinomycetota|c__Acidimicrobiia|o__Acidimicrobiales|f__Ilumatoba
 ....
 ```
 
-This is a TSV file, but rows prefixed with `#` are comments. 
+> [!TIP]
+> This is a valid TSV file, but rows prefixed with `#` are comments.
+> You can read `.sylphmpa` files in python like `pd.read_csv('output.sylphmpa',sep='\t', comment='#')`. 
 
-There are four important columns:
+There are five important columns:
 
 1. `clade_name`: A string like `d__Bacteria|p__Actinomycetota|c__Acidimicrobiia|o__Acidimicrobiales|f__Ilumatobacteraceae` that describes the clade. `t__STRAIN` represents the exact genome identifier. 
 2. `relative_abundance`: the taxonomic relative abundance of the clade
 3. `sequence_abundance`: the sequence abundance of the clade, i.e. the % of reads assigned
 4. `ANI`: this is `NA` except for at the strain level (`t__strain`). Otherwise it is sylph's ANI estimate. 
+5. `Coverage`: new in v0.2 of `sylph_to_taxprof.py`. This is the `Eff_cov` or `True_cov` column of sylph's output.
 
-**Hint**: You can read `.sylphmpa` files in python like `pd.read_csv('output.sylphmpa',sep='\t', comment='#')`.
+> [!TIP]
+> In v0.2 of `sylph_to_taxprof.py`, viral-host information is available for IMG/VR 4.1. The `-a` option adds a new column in the .sylphmpa files associating viral genomes to their hosts. E.g.: `r__Duplodnaviria|k__Heunggongvirae|p__Uroviricota|c__Caudoviricetes|||||t__IMGVR_UViG_2503982007_000001 0.0914  0.0047  99.66   0.35    d__Bacteria;p__Firmicutes;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus epidermidis`
 
 ## Custom taxonomies and how it works
 
