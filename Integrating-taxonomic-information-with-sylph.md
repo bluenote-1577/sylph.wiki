@@ -2,7 +2,7 @@
 
 The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
 
-## How to generate profiles with taxonomic information with sylph-utils
+## How to generate profiles with taxonomic information using sylph-utils
 
 By default, sylph's TSV outputs contain no taxonomic information. However, sylph supports integrating a few major genome databases for taxonomic profiles. The pre-indexed versions of a few databases are available [here](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
@@ -46,7 +46,7 @@ There are five important columns:
 2. `relative_abundance`: the taxonomic relative abundance of the clade
 3. `sequence_abundance`: the sequence abundance of the clade, i.e. the % of reads assigned
 4. `ANI`: this is `NA` except for at the strain level (`t__strain`). Otherwise it is sylph's ANI estimate. 
-5. `Coverage`: new in v0.2 of `sylph_to_taxprof.py`. This is the `Eff_cov` or `True_cov` column of sylph's output.
+5. `Coverage`: (new in v0.2 of `sylph_to_taxprof.py`) This is the `Eff_cov` or `True_cov` column of sylph's output.
 
 > [!TIP]
 > In v0.2 of `sylph_to_taxprof.py`, viral-host information is available for IMG/VR 4.1. The `-a` option adds a new column in the .sylphmpa files associating viral genomes to their hosts. For example, a row can look like : 
