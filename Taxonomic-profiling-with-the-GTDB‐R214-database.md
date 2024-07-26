@@ -42,7 +42,7 @@ Assuming you have the GTDB-R214 genome database present in a folder called `gtdb
 
 ## 2. Download and index mouse-gut metagenome
 
-Let's download and index a mouse gut metagenomes:
+Let's download and index two mouse gut metagenomes:
 
 ```sh
 wget https://storage.googleapis.com/sylph-stuff/mouse_1.fq.gz
