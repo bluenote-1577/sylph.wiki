@@ -49,7 +49,11 @@ There are five important columns:
 5. `Coverage`: new in v0.2 of `sylph_to_taxprof.py`. This is the `Eff_cov` or `True_cov` column of sylph's output.
 
 > [!TIP]
-> In v0.2 of `sylph_to_taxprof.py`, viral-host information is available for IMG/VR 4.1. The `-a` option adds a new column in the .sylphmpa files associating viral genomes to their hosts. E.g.: `r__Duplodnaviria|k__Heunggongvirae|p__Uroviricota|c__Caudoviricetes|||||t__IMGVR_UViG_2503982007_000001 0.0914  0.0047  99.66   0.35    d__Bacteria;p__Firmicutes;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus epidermidis`
+> In v0.2 of `sylph_to_taxprof.py`, viral-host information is available for IMG/VR 4.1. The `-a` option adds a new column in the .sylphmpa files associating viral genomes to their hosts. For example, a row can look like : 
+>
+> `r__Duplodnaviria|k__Heunggongvirae|p__Uroviricota|c__Caudoviricetes|||||t__IMGVR_UViG_2503982007_000001 ...    d__Bacteria;p__Firmicutes;c__Bacilli;o__Staphylococcales;f__Staphylococcaceae;g__Staphylococcus;s__Staphylococcus epidermidis` 
+>
+> where IMGVR_UVIG_2503982007's host is Staphylococcus epidermidis.
 
 ## Custom taxonomies and how it works
 
@@ -69,5 +73,7 @@ genome2.fa d__Bacteria;(...);g__My_genus_name;s__My species name2`
 ```
 and use it for the `-m` option in the python script. Don't add the `t__STRAIN` line; the script does it automatically. 
 
-> [!NOTE] 
-> **READ IF USING REFSEQ/GENBANK OR NEW GTDB GENOMES**: **If '_genomic' or `_ASM` is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1", instead of the whole file name in the first column.**
+> [!WARNING] 
+> For Genbank/RefSeq assemblies, filenames have to be dealt with carefully.
+>
+> **If `_genomic` or `_ASM` is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1", instead of the whole file name in the first column.**
