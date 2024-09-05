@@ -2,7 +2,7 @@ Pre-sketched databases available for download below. All databases work from ver
 
 #### Example usage:
 ```sh
-wget https://storage.googleapis.com/sylph-stuff/v0.3-200-gtdb-r214.syldb
+wget https://storage.googleapis.com/sylph-stuff/v0.3-c200-gtdb-r214.syldb
 sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 ```
 
