@@ -1,4 +1,4 @@
-## [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
+# [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
 
 The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
 
@@ -61,7 +61,7 @@ The `sylph_to_taxprof.py` file is quite simple. If you're serious about using a 
 
 Briefly: the `gtdb_r220_metadata.tsv` file (can be gzipped or not) specified by the `-m` option is a file with two columns. The first column is the name of your fasta file, and the second column is a taxonomy string that looks like `d__Archaea;p__Methanobacteriota_B;c__Thermococci;o__Thermococcales;f__Thermococcaceae;g__Thermococcus_A;s__Thermococcus_A alcaliphilus`.
 
-Let's say you want to add genome1.fa and genome2.fa, two new MAGs not in the GTDB database, to the GTDB taxonomy. You can change the `gtdb_r220_metadata.tsv` file, to look like this by appending two new lines:
+Let's say you want to add `genome1.fa` and `genome2.fa`, two new MAGs, to the GTDB taxonomy. You can change the `gtdb_r220_metadata.tsv` file, to look like this by appending two new lines:
 
 ```
 ...
@@ -77,3 +77,7 @@ and use it for the `-m` option in the python script. Don't add the `t__STRAIN` l
 > For Genbank/RefSeq assemblies, filenames have to be dealt with carefully.
 >
 > **If `_genomic` or `_ASM` is in your genome file name, e.g. GCF_002863645.1_ASM286364v1_genomic.fna.gz, use "GCF_002863645.1", instead of the whole file name in the first column.**
+
+## Creating taxonomy metadata from RefSeq?
+
+See [this discussion thread](https://github.com/bluenote-1577/sylph/issues/14#issuecomment-2313259637).
