@@ -71,7 +71,7 @@ This outputs two files called `mouse_1.fq.gz.paired.sylsp` and `B-mouse_1.fq.gz.
 To multi-sample profile with sylph, run the following:
 
 ```sh
-sylph profile *mouse_1.fq.gz.paired.sylsp gtdb_database.syldb -t 10 -o results.tsv
+sylph profile gtdb_database.syldb *mouse_1.fq.gz.paired.sylsp  -t 10 -o results.tsv
 ```
 
 This uses 10 threads to profile the metagenome against our database into a file called `results.tsv`. 
