@@ -29,18 +29,30 @@ sylph sketch -1 *_1.fastq.gz -2 *_2.fastq.gz -d my_sketches -t 50
 - `-t`: parallelized sketching over the samples. Each sample uses 1 thread: e.g. 5 samples would use 5 threads. 
 - `-d`: all read sketches are output to a new folder called `my_sketches` with `.sylsp` suffixes. The folder will be created if it is not present.
 
+#### Renaming (identical) reads with `-S`
+
+> [!WARNING]
+> If you have identical read names but different folder names (e.g. `folder1/reads.fq, folder2/reads.fq`) sylph will only output one `reads.fq.sylsp` file. This will cause issues. 
+
+```sh
+sylph sketch -1 folder1/reads_1.fq folder2/reads_1.fq -2 folder1/reads_2.fq folder2/reads_2.fq -S sample1 sample2
+ls sample1.paired.sylsp sample2.paired.sylsp
+``` 
+
+- `-S`: renames the output sketch to `sample{x}.paired.sylsp`. 
+- `--lS`: input a newline delimited list of sample names
+
 #### Sketching single-end reads
 
 ```sh
-sylph sketch -r reads1.fq reads2.fa -S sample1 sample2
-sylph sketch reads1.fq -S sample1
+sylph sketch -r reads1.fq reads2.fa
+sylph sketch reads1.fq 
 
 # DON'T DO: sylph sketch reads.fa
 ```
 
 - `-r`: you can sketch many single-end reads at once. 
 - If  `-r` is not specified, fastq files are assumed to be reads. If fasta reads, *you must use -r*.
-- `-S`: (Optional) renames the sketches to `sample1.sylsp` and `sample2.sylsp` instead of `reads1.fq.sylsp` and `reads2.fa.sylsp`. 
 
 ## Database sketching options
 
