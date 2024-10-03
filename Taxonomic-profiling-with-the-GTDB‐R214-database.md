@@ -79,7 +79,7 @@ This uses 10 threads to profile the metagenome against our database into a file 
 > [!TIP] 
 > Since **sylph v0.6**, direct profiling of paired-end reads without sketching is possible:
 > ```sh
-> sylph profile -1 *_1.fq.gz -2 *_2.fq.gz gtdb_database.syldb -t 10 -o results.tsv
+> sylph profile gtdb_database.syldb -1 *_1.fq.gz -2 *_2.fq.gz -t 10 -o results.tsv
 > ```
 
 Inspecting the `results.tsv` file gives:
