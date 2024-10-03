@@ -45,14 +45,14 @@ Sample_file	Genome_file	Adjusted_ANI	Eff_cov	ANI_5-95_percentile	Eff_lambda	Lamb
 
 ```
 
-These are statistics for each genome against our reads. The ANI can be interpreted as nearest-neighbour ANI searching for each genome within the database, i.e., "what is the highest ANI between the genomes in my sample and the reference genome?". See [here](https://github.com/bluenote-1577/sylph/wiki/Output-format) for detailed output explanation. 
+These are statistics for each genome against our reads. The ANI can be interpreted as nearest-neighbour ANI searching, i.e., "what is the highest ANI between the genomes in my sample and the reference genome?". See [here](https://github.com/bluenote-1577/sylph/wiki/Output-format) for a detailed output explanation. 
 
 1. The 3rd column gives the coverage adjusted ANI between the genome and this sample. 
 2. The second last column is the Naive ANI -- what you would approximately get without sylph's statistical adjustment (i.e. if you used Mash or Sourmash).
 
 Notice the big difference between 1. and 2. This is because the reads are only 1x coverage: **methods like mash screen and sourmash give biased ANI when coverage is low**. 
 
-However, the Eff_cov gives smaller than 1x: **this is because Eff_cov takes into account sequencing error**. Sequencing error reduces the k-mer based coverages (sequencing errors make k-mers erroneous). You can estimate the true coverage if you provide some more information. See the [cookbook](https://github.com/bluenote-1577/sylph/wiki/sylph-cookbook).
+However, the Eff_cov gives smaller than 1x: **this is because Eff_cov takes into account sequencing error**. Sequencing error reduces the k-mer based coverages (sequencing errors invalidate k-mers). You can estimate the true coverage if you provide some more information. See the [cookbook](https://github.com/bluenote-1577/sylph/wiki/sylph-cookbook).
 
 Here are the ANIs computed by [skani](https://github.com/bluenote-1577/skani) between the three genomes:
 
