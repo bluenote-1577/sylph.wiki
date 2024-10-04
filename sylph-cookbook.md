@@ -19,6 +19,8 @@
 
 ## Read sketching options
 
+"Sketching" is equivalently to "indexing". Sketching reads gives you a small index that you can efficiently reuse. 
+
 #### Sketching many paired-end reads
 
 ```sh
@@ -56,6 +58,8 @@ sylph sketch reads1.fq
 
 ## Database sketching options
 
+You can create a custom database with sylph. This requires only fasta files. 
+
 #### Creating a database of fasta files
 
 ```sh
@@ -86,6 +90,9 @@ sylph sketch -l genome_list.txt -t 50
 
 ## Profiling/querying
 
+> [!TIP]
+> Most of the time, you should use `sylph profile` instead of `sylph query`. See [the tutorial](https://github.com/bluenote-1577/sylph/wiki/5%E2%80%90minute-sylph-tutorial) for how `profile` and `query` differ. 
+
 #### Standard profiling and querying
 
 ```sh
@@ -97,8 +104,6 @@ sylph profile *.sylsp *.syldb -t 50 -o results.tsv
 - `-t`: 50 threads used. Even single-sample vs single-database is multi-threaded. 
 - `-o`: output results to a file. Can also redirect using `>` instead of `-o`. 
 
-> [!TIP]
-> Almost all of the time, you should use `profile` instead of `query`. See [the tutorial](https://github.com/bluenote-1577/sylph/wiki/5%E2%80%90minute-sylph-tutorial) for how `profile` and `query` differ. 
 
 #### Lazy profiling and querying without sketching
 
@@ -150,8 +155,10 @@ sylph profile -u --read-seq-id 99.1 database.syldb sample.sylsp -o results_with_
 >
 > For Soil/Ocean, i.e. complex metagenomes, and low sequencing depth this estimate does not work well. You could set `--read-seq-id` to something like 99.5 instead. For short reads, sylph v0.6 automatically sets `--read-seq-id` to 99.5 if median k-mer depth is < 3. 
 
-> [!NOTE]
-> `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads **and** it changes the `Eff_cov` column to `True_cov` by recalibrating the effective coverage (`Eff_cov`) to a true coverage (`True_cov`).
+> [!IMPORTANT]
+> 1. The `-u` option multiplies the `Sequence_abundance` column by the percent of classified reads. 
+> 2. The sum of `Sequence_abundance` column is the percentage of classified reads. 
+> 3. `-u` changes the `Eff_cov` column to `True_cov`. `-u` estimates the true coverage, not the effective coverage (which is influenced by read length and error rate).
 
 #### Estimating coverage for contigs
 
