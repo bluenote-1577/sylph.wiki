@@ -1,6 +1,6 @@
 # Introduction: what is sylph?
 
-Sylph is an **extremely fast and memory efficient** program for profiling and searching metagenomic samples against databases. It is 10-100x faster than other popular software such as MetaPhlAn or Kraken and more memory efficient too. 
+Sylph is an **extremely fast and memory efficient** program for profiling and searching metagenomic samples against databases. 
 
 ## What can sylph do?
 
@@ -8,15 +8,16 @@ Sylph is an **extremely fast and memory efficient** program for profiling and se
 - **Search genomes against metagenomes**: sylph can check if a genome is contained in your sample (e.g. is this _E. coli_ genome in my sample?). 
 - **ANI querying**: sylph can estimate the **containment average nucleotide identity** (ANI) of a reference genome to the genomes in your sample.
 - **Use custom reference databases**: Eukaryotes, viruses, and any collections of fasta files are ok. 
-- **Long-reads are usable**: sylph is _primarily optimized for short-reads_, but it can utilize nanopore or PacBio reads with high precision. 
+- **Long-reads are usable**: sylph can utilize nanopore or PacBio reads with high precision. A recent study from [Oxford Nanopore found that sylph is the most accurate profiling method](https://nanoporetech.com/resource-centre/genomic-and-epigenomic-insights-into-microbial-biology-with-nanopore-metagenomic-and-isolate-sequencing) on their data
 - **Calculate coverage**: sylph can estimate the coverage (not just the abundance) of genomes in your database. 
+- **Calculate the percentage of reads detected in your database at species level**: sylph can check how much of your metagenome is "captured" by the database 
 
 ## What can sylph **NOT** do?
 Sylph can **not**:
 - Map reads. Unlike Kraken, sylph does not classify every read. 
 - Find super low abundance genomes. Sylph requires > 0.01-0.05x coverage **at minimum** for bacterial genomes. All bacterial genomes need at least a few hundred short-reads.
 - Reliably find genomes at genus level or higher (if it is not present at species level). If your sample is not well-characterized by the database, sylph may struggle. **Note**: this also applies to most profilers. 
-- Compare genomes to genomes / compare metagenomes to metagenomes / compare contigs to gneomes 
+- Compare genomes to genomes / metagenomes to metagenomes / contigs to genomes 
 - Work with 16S / ITS data 
 
 # How does sylph work?
