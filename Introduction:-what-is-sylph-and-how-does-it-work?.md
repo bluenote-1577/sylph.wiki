@@ -1,6 +1,6 @@
 # Introduction: what is sylph?
 
-Sylph is an **extremely fast and memory efficient** program for profiling and searching metagenomic samples against databases. 
+Sylph is an **extremely fast and memory efficient** program for profiling and searching metagenomic samples against databases. It can output the same information as other profilers such as MetaPhlAn, but also extra information such as nucleotide similarity. 
 
 ## What can sylph do?
 
