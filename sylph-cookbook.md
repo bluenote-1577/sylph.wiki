@@ -34,7 +34,7 @@ sylph sketch -1 *_1.fastq.gz -2 *_2.fastq.gz -d my_sketches -t 50
 #### Renaming (identical) reads with `-S`
 
 > [!WARNING]
-> If you have identical read names but different folder names (e.g. `folder1/reads.fq, folder2/reads.fq`) sylph will only output one `reads.fq.sylsp` file. This will cause issues. 
+> If you have identical read names but different folder names (e.g. `folder1/reads.fq, folder2/reads.fq`) sylph will only output one `reads.fq.sylsp` file. This will cause issues **unless** you use the -S option shown below.
 
 ```sh
 sylph sketch -1 folder1/reads_1.fq folder2/reads_1.fq -2 folder1/reads_2.fq folder2/reads_2.fq -S sample1 sample2
