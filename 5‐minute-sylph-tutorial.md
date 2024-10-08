@@ -30,7 +30,7 @@ Genomes are aggregated into one `syldb` file, and each genome is queried against
 sylph query o157_reads.fastq.sylsp database.syldb
 
 # ALTERNATIVE: lazy containment without pre-sketching also works 
-sylph query test_files/*
+# sylph query test_files/*
 ```
 
 The o157_reads.fastq is a "metagenomic sample" containing only E. coli O157 with 1x coverage and 95% identity reads (i.e. 5% error). We query the reads and the database consisting of multiple E. coli genomes. 
