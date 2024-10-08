@@ -10,7 +10,7 @@ In the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository, t
 
 ```sh
 git clone https://github.com/bluenote-1577/sylph-utils
-sylph profile sample.sylsp gtdb-r220-c200-dbv1.syldb -o result.tsv
+sylph profile  gtdb-r220-c200-dbv1.syldb sample.sylsp -o result.tsv
 python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz
 ls *.sylphmpa
 ```
