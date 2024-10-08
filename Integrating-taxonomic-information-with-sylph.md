@@ -1,4 +1,4 @@
-# [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
+## [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
 
 The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
 
