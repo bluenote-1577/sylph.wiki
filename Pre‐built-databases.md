@@ -8,6 +8,10 @@ wget http://faust.compbio.cs.cmu.edu/sylph-stuff/gtdb-r220-c200-dbv1.syldb
 sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 ```
 
+### Taxonomy usage:
+
+Some of the databases have associated taxonomies that sylph can utilize. See https://github.com/bluenote-1577/sylph-utils for more information.
+
 ## GTDB Databases
 
 ### GTDB r220 database (113,104 species representative genomes) -  24th April, 2024 
@@ -56,7 +60,3 @@ sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 2. 713 TARA Oceans eukaryotic MAGs/SAGs from [Delmont et al.](https://doi.org/10.1016/j.xgen.2022.100123), `-c 200` (900 MB)
     * http://faust.compbio.cs.cmu.edu/sylph-stuff/tara-eukmags-c200-v0.3.syldb (**primary + preferred**)
     * https://storage.googleapis.com/sylph-stuff/tara-eukmags-c200-v0.3.syldb (mirror)
-
-# Taxonomy usage:
-
-Some of the databases have associated taxonomies that sylph can utilize. See https://github.com/bluenote-1577/sylph-utils for more information.
