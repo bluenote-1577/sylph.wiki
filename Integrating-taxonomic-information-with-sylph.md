@@ -38,7 +38,7 @@ d__Bacteria|p__Actinomycetota|c__Acidimicrobiia|o__Acidimicrobiales|f__Ilumatoba
 
 > [!TIP]
 > This is a valid TSV file, but rows prefixed with `#` are comments.
-> You can read `.sylphmpa` files in python like `pd.read_csv('output.sylphmpa',sep='\t', comment='#')`. 
+> You can read `.sylphmpa` files with pandas in python like `pd.read_csv('output.sylphmpa',sep='\t', comment='#')`. 
 
 There are five important columns:
 
