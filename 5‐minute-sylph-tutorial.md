@@ -84,6 +84,11 @@ Notice the new `Sequence_abundance` and `Taxonomic_abundance` columns, which giv
 
 There is only 1 genome in the sample, so it has 100% abundance. 
 
+> [!NOTE]
+> This is a simple example with multiple *strains* of a single *species*. For real metagenomes, we advise **using databases that are dereplicated at the species level**. 
+>
+> Our [pre-built databases](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases) are all dereplicated at the species level. 
+
 ### Real profiling against a database
 
 See the [tutorial here](https://github.com/bluenote-1577/sylph/wiki/Taxonomic-profiling-with-the-GTDB%E2%80%90R214-database) to learn how to profile against the GTDB database, an actual database of > 50,000 genomes prokaryotic genomes. 
