@@ -109,7 +109,7 @@ Run the following commands:
 
 ```sh
 git clone https://github.com/bluenote-1577/sylph-utils
-python sylph-utils/sylph_to_taxprof.py -s results.tsv -m  sylph-utils/gtdb_r214_metadata.tsv.gz -o prefix_
+python sylph-utils/sylph_to_taxprof.py -s results.tsv -m  sylph-utils/prokaryote/gtdb_r214_metadata.tsv.gz -o prefix_
 ls prefix_mouse_1.fq.gz.sylphmpa
 ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
@@ -117,7 +117,7 @@ ls prefix_B-mouse_2.fq.gz.sylphmpa
 The python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`). 
 
 > [!IMPORTANT]
-> `-m`'s metadata file must correspond to database used. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 metadata file. 
+> `-m`'s metadata file must correspond to database used. **We provide these custom metadata files in the [`sylph-utils` repository](https://github.com/bluenote-1577/sylph-utils/tree/main)**. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 metadata file. 
 
 
 The script outputs a new file called `prefix_MYSAMPLENAME.sylphmpa` for each sample in the results file. Investigating one file gives the following:
