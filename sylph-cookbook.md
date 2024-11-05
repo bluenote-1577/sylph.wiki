@@ -216,7 +216,7 @@ sylph profile  gtdb-r220-c200-dbv1.syldb\
                fungi-refseq-2024-07-25-c200-v0.3.syldb \
               -1 A1.fq B1.fq -2 A2.fq B2.fq -o result.tsv
 python sylph-utils/sylph_to_taxprof.py -s result.tsv \
-       -m sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz sylph-utils/fungi/fungi_refseq_2024-07-25_metadata.tsv.gz 
+       -m sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz sylph-utils/eukaryote/fungi_refseq_2024-07-25_metadata.tsv.gz 
 
 # multiple .sylphmpa files are output
 head A1.fq.sylphmpa
