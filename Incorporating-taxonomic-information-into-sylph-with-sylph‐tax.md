@@ -1,6 +1,6 @@
 
 > [!NOTE]
-> [sylph-tax](https://github.com/bluenote-1577/sylph-tax) replaces the old [sylph-utils](https://github.com/bluenote-1577/sylph-utils) program for taxonomy integration. The old manual for `sylph-utils` [is available here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph). 
+> This manual uses [sylph-tax](https://github.com/bluenote-1577/sylph-tax), which replaces the old [sylph-utils](https://github.com/bluenote-1577/sylph-utils) program for taxonomy integration. The old manual for `sylph-utils` [is available here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph). 
 
 Sylph's TSV outputs contain no taxonomic information. However, we support integrating taxonomic information into most of our [pre-built databases] via the [sylph-tax](https://github.com/bluenote-1577/sylph-tax) program.
 
