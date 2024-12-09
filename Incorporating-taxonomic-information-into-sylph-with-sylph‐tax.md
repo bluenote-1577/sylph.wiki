@@ -25,7 +25,7 @@ sylph-tax taxprof sylph_results/*.tsv -t GTDB_r220
 
 ls *.sylphmpa
 ```
-#### `.sylphmpa` taxonomic profiling output format
+## `.sylphmpa` taxonomic profiling output format
 
 `*.sylphmpa` files look like this: 
 
