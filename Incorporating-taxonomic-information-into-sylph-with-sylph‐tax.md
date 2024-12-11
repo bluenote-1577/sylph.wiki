@@ -59,7 +59,7 @@ There are five important columns:
 
 ## Creating custom taxonomies
 
-If you're working with custom sylph databases, you can easily create your own taxonomy metadata file. 
+If you're working with custom sylph databases, you can easily create your own taxonomy metadata file. You can look at our pre-built taxonomy files (https://zenodo.org/records/14320496) for examples. 
 
 A taxonomic metadata file is simply a two-column TSV file:
 
@@ -69,6 +69,7 @@ A taxonomic metadata file is simply a two-column TSV file:
 	- `d__Archaea;p__Methanobacteriota_B;c__Thermococci;o__Thermococcales;f__Thermococcaceae;g__Thermococcus_A;s__Thermococcus_A alcaliphilus`
 
 Note: do not add the `t__STRAIN` line.
+
 ### Custom taxonomy example usage case
 
 You obtained two new MAGs: `genome1.fa` and `genome2.fa` and you ran GTDB-tk to get their taxonomic annotation. You want to to profile against the new MAGs and the GTDB database.
