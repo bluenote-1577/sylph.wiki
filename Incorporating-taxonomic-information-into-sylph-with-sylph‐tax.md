@@ -4,16 +4,13 @@
 
 Sylph's TSV outputs contain no taxonomic information. However, the [sylph-tax](https://github.com/bluenote-1577/sylph-tax) program can convert sylph's output into a taxonomic profile (with taxonomic annotations). 
 
-If you installed the newest `sylph` via conda (NOT READY YET), `sylph-tax` is also installed. Otherwise:
-
-```sh
-conda install -c bioconda sylph-tax
-```
 ## How to generate taxonomic profiles using sylph-tax
 
 See the [sylph-tax](https://github.com/bluenote-1577/sylph-tax) repository for more information. For a quick start:
 
 ```sh
+conda install -c bioconda sylph-tax
+
 # download taxonomies
 sylph-tax download --download-to /any/location
 
