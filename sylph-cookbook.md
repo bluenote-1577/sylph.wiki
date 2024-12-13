@@ -15,7 +15,7 @@
       - [Estimating percentage of unknown reads](#estimating-percentage-of-unknown-reads)
       - [Important notes for estimating unknown percentage](#important-notes-for-estimating-unknown-percentage)
       - [Estimating coverage for contigs](#estimating-coverage-for-contigs)
-  * [Taxonomy integration with sylph-utils](#taxonomy-integration-with-sylph-utils)
+  * [Taxonomy integration with sylph-tax](#taxonomy-integration-with-sylph-tax)
       - [Standard taxonomic integration (one metagenome, one database)](#standard-taxonomic-integration-one-metagenome-one-database)
       - [Taxonomic integration: more than 1 metagenome, more than 1 database](#taxonomic-integration-more-than-1-metagenome-more-than-1-database)
 
@@ -182,31 +182,29 @@ sylph profile contigs.syldb reads_1.paired.fq.sylsp -u --min-number-kmers 10 --r
 **IMPORTANT FOR SMALL CONTIGS**
 - `--min-number-kmers` states the minimum number of k-mers needed for sylph to output a result. This is approximately contig length divided by `-c`. With default settings, `--min-number-kmers 10` can work with contigs ~2500 bp. For smaller contigs, consider `-c 100` and maybe 3-4 for this value.
 
-## Taxonomy integration with sylph-utils
+## Taxonomy integration with sylph-tax
 
-Integrating taxonomy is done through the [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository. 
+Integrating taxonomy is done through the [sylph-tax](https://github.com/bluenote-1577/sylph-tax) repository. 
 
 ```sh
-git clone https://github.com/bluenote-1577/sylph-utils
+conda install -c bioconda sylph-tax
+sylph-tax download --download-to my_existing_folder/
 ```
 
-More details are [available here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph#sylph-utils---scripts-for-integrating-taxonomic-information) for constructing custom taxonomies and output formats. 
-
+More details are [available here](https://github.com/bluenote-1577/sylph/wiki/Incorporating-taxonomic-information-into-sylph-with-sylph%E2%80%90tax) for constructing custom taxonomies and output formats. 
 
 #### Standard taxonomic integration (one metagenome, one database)
 
 ```sh 
-### clone the repository if you have not: 
-### git clone https://github.com/bluenote-1577/sylph-utils
 sylph profile  gtdb-r220-c200-dbv1.syldb -1 read_name1.fq -2 read_name2.fq -o result.tsv
-python sylph-utils/sylph_to_taxprof.py -s result.tsv -m sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz -o PREFIX_
+sylph-tax taxprof result.tsv -t GTDB_r220 -o PREFIX_
 
 ### new file will be called PREFIX_read_name1.fq.sylphmpa
 head PREFIX_read_name1.fq.sylphmpa
 ```
 
-* `sylph_to_taxprof.py` takes sylph's result (`-s`) and a taxonomy metadata file (`-m`) and outputs `.sylphmpa` files with prefix (`-o`)
-* `gtdb-r220...syldb` is used, so we use `sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz` as the metadata file. 
+* `sylph-tax taxprof` takes sylph's result and a taxonomy (`-t`) and outputs `.sylphmpa` files with prefix (`-o`)
+* `GTDB_r220` database is used, so we use `GTDB_r220` as the metadata file. See `sylph-tax taxprof -h` for available databases. 
 * When using paired-end reads, the "sample name" is the first read (`read_name1.fq`). For single-end reads, it is just the read name. 
 
 
@@ -215,14 +213,13 @@ head PREFIX_read_name1.fq.sylphmpa
 sylph profile  gtdb-r220-c200-dbv1.syldb\
                fungi-refseq-2024-07-25-c200-v0.3.syldb \
               -1 A1.fq B1.fq -2 A2.fq B2.fq -o result.tsv
-python sylph-utils/sylph_to_taxprof.py -s result.tsv \
-       -m sylph-utils/prokaryote/gtdb_r220_metadata.tsv.gz sylph-utils/eukaryote/fungi_refseq_2024-07-25_metadata.tsv.gz 
+sylph-tax taxprof result.tsv -t GTDB_r220 FungiRefSeq-2024-07-25
 
 # multiple .sylphmpa files are output
 head A1.fq.sylphmpa
 head B1.fq.sylphmpa
 ```
 
-* `-m` can take multiple `metadata` files. This is needed because `gtdb-r220...` and `fungi-refseq...` are both used (these databases are concatenated by sylph into a big database for profiling). 
-* `sylph_to_taxprof.py` works on multiple samples at once. Both `A1.fq.sylphmpa` and `B1.fq.sylphmpa` are output. 
+* `-t` can take multiple taxonomies. This is needed because `gtdb-r220...` and `fungi-refseq...` are both used (these databases are concatenated by sylph into a big database for profiling). 
+* `sylph-tax taxprof` works on multiple samples at once. Both `A1.fq.sylphmpa` and `B1.fq.sylphmpa` are output. 
 
