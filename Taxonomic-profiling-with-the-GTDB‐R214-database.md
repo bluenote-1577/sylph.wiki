@@ -109,8 +109,10 @@ Run the following commands:
 ```sh
 conda install -c bioconda sylph-tax
 
+# only have to do this once
 mkdir taxonomy_file_folder
 sylph-tax download --download-to taxonomy_file_folder
+
 sylph-tax taxprof -s results.tsv -t GTDB_r214 -o prefix_
 
 ls prefix_mouse_1.fq.gz.sylphmpa
