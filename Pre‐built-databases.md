@@ -10,7 +10,7 @@ sylph profile my_sample.sylsp v0.3-c200-gtdb-r214.syldb -t 30 > results.tsv
 
 ### Taxonomy usage:
 
-Some of the databases have associated taxonomies that sylph can utilize. See https://github.com/bluenote-1577/sylph-utils for more information.
+Most the databases have associated taxonomies that sylph can utilize. See https://github.com/bluenote-1577/sylph-tax for more information.
 
 ## GTDB Databases
 
