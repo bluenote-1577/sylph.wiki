@@ -103,22 +103,23 @@ You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the 
 
 ## 4. Get a taxonomic profile
 
-Sylph's TSV output has no taxonomic information, only genome information. To get a taxonomic profile with ranks, we integrate GTDB's taxonomy with sylph's output. [See here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph) for information on how this works and how to customize taxonomy/databases.
+Sylph's TSV output has no taxonomic information, only genome information. To get a taxonomic profile with ranks, we integrate GTDB's taxonomy with sylph's output. [See here](https://github.com/bluenote-1577/sylph/wiki/Incorporating-taxonomic-information-into-sylph-with-sylph%E2%80%90tax) for more information.
 
 Run the following commands:
 
 ```sh
-git clone https://github.com/bluenote-1577/sylph-utils
-python sylph-utils/sylph_to_taxprof.py -s results.tsv -m  sylph-utils/prokaryote/gtdb_r214_metadata.tsv.gz -o prefix_
+conda install -c bioconda sylph-tax
+
+mkdir taxonomy_file_folder
+sylph-tax download --download-to taxonomy_file_folder
+sylph-tax taxprof -s results.tsv -t GTDB_r214 -o prefix_
+
 ls prefix_mouse_1.fq.gz.sylphmpa
 ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
 
-The python script takes in a sylph result (`-s`), a taxonomy metadata file (`-m`). 
-
 > [!IMPORTANT]
-> `-m`'s metadata file must correspond to database used. **We provide these custom metadata files in the [`sylph-utils` repository](https://github.com/bluenote-1577/sylph-utils/tree/main)**. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 metadata file. 
-
+> `-t`'s metadata file must correspond to database used. See [sylph-tax](https://github.com/bluenote-1577/sylph-tax) for available database. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 metadata file. 
 
 The script outputs a new file called `prefix_MYSAMPLENAME.sylphmpa` for each sample in the results file. Investigating one file gives the following:
 
@@ -146,7 +147,10 @@ d__Bacteria|p__Bacillota_A|c__Clostridia|o__Lachnospirales|f__Lachnospiraceae|g_
 d__Bacteria|p__Bacillota_A|c__Clostridia|o__Lachnospirales|f__Lachnospiraceae|g__1XD42-69|s__1XD42-69|t__GCA_910589105.1	4.1703	4.1626	97.47
 ```
 
-This file is a taxonomic profile similar to what MetaPhlAn outputs. Each taxonomic rank has an associated taxonomic or sequence abundance. Taxonomic abundance normalizes by genome sizes, whereas sequence abundance is the % of reads assigned to a taxonomic rank. 
+This file is a taxonomic profile similar to what MetaPhlAn outputs. Each taxonomic rank has an associated taxonomic or sequence abundance. 
+
+> [!NOTE]
+> Taxonomic abundance normalizes by genome sizes, whereas sequence abundance is the % of reads assigned to a taxonomic rank. See [Sun et al., 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8184642/) for information.
 
 Note that the `t__GCA_...` ranks, which are strain/genome-level ranks, have an associated ANI output. The other ranks do not. 
 
@@ -154,4 +158,4 @@ Note that the `t__GCA_...` ranks, which are strain/genome-level ranks, have an a
 
 We have just shown how sylph can do multi-sample profiling against the GTDB-R214 database very efficiently while giving ANI information as well. 
 
-To do taxonomic profiling with other databases, see https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph.  Alternatively, consider just analyzing sylph's resulting TSV file; it contains some useful information not present in the taxonomic profile. 
+To do taxonomic profiling with other databases, see [the manual](https://github.com/bluenote-1577/sylph/wiki/Incorporating-taxonomic-information-into-sylph-with-sylph%E2%80%90tax).  Alternatively, consider just analyzing sylph's resulting TSV file; it contains some useful information not present in the taxonomic profile. 
