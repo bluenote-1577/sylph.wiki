@@ -113,7 +113,7 @@ conda install -c bioconda sylph-tax
 mkdir taxonomy_file_folder
 sylph-tax download --download-to taxonomy_file_folder
 
-sylph-tax taxprof -s results.tsv -t GTDB_r214 -o prefix_
+sylph-tax taxprof results.tsv -t GTDB_r214 -o prefix_
 
 ls prefix_mouse_1.fq.gz.sylphmpa
 ls prefix_B-mouse_2.fq.gz.sylphmpa
