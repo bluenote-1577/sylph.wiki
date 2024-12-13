@@ -6,7 +6,6 @@ In this tutorial, we will use sylph to do
 ### Requirements:
 
 1. [sylph](https://github.com/bluenote-1577/sylph) is installed.
-2. Python3 is installed with pandas
 
 
 ------------------
