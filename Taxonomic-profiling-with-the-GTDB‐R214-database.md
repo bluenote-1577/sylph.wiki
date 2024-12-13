@@ -14,7 +14,7 @@ In this tutorial, we will use sylph to do
 
 > [!NOTE]  
 > This tutorial uses the GTDB-R214 database, an older database. A new GTDB version (R220) has 35% more genomes. 
-> Refer to the [pre-built databases](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases) and [updated metadata files](https://github.com/bluenote-1577/sylph-utils) to swap out the R214 database with R220 during this tutorial. 
+> Refer to the [pre-built databases](https://github.com/bluenote-1577/sylph/wiki/Pre%E2%80%90built-databases).
 
 ### Option 1. Download pre-sketched database
 
@@ -63,7 +63,7 @@ sylph sketch -1 *mouse_1.fq.gz -2 *mouse_2.fq.gz
 This outputs two files called `mouse_1.fq.gz.paired.sylsp` and `B-mouse_1.fq.gz.paired.sylsp`. The `paired` indicates the sketch was created with the `-1,-2` options, and the `sylsp` indicates that it is indexed. 
 
 > [!CAUTION]
-> Do not interleave paired-end reads. sylph will give more accurate results if you do not concatenate/interleave your reads. 
+> Do not interleave paired-end reads. Sylph will give more accurate results if you do not concatenate/interleave your reads. 
 
 ## 3. Metagenomic profiling with sylph
 
@@ -98,11 +98,11 @@ mouse_1.fq	gtdb_genomes_reps_r214/database/GCA/910/587/685/GCA_910587685.1_genom
 
 ```
 
-You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the definitions of each of the columns. Various metrics, including (effective) coverage estimates, ANIs, abundances, etc are output. 
+You can check https://github.com/bluenote-1577/sylph/wiki/Output-format for the definitions of each of the columns. 
 
 ## 4. Get a taxonomic profile
 
-Sylph's TSV output has no taxonomic information, only genome information. To get a taxonomic profile with ranks, we integrate GTDB's taxonomy with sylph's output. [See here](https://github.com/bluenote-1577/sylph/wiki/Incorporating-taxonomic-information-into-sylph-with-sylph%E2%80%90tax) for more information.
+Sylph's TSV output has no taxonomic information, only genome information. To get a taxonomic profile, we integrate GTDB's taxonomy with sylph's output. [See here](https://github.com/bluenote-1577/sylph/wiki/Incorporating-taxonomic-information-into-sylph-with-sylph%E2%80%90tax) for more information.
 
 Run the following commands:
 
@@ -120,7 +120,7 @@ ls prefix_B-mouse_2.fq.gz.sylphmpa
 ```
 
 > [!IMPORTANT]
-> `-t`'s metadata file must correspond to database used. See [sylph-tax](https://github.com/bluenote-1577/sylph-tax) for available database. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 metadata file. 
+> `-t`'s metadata file must correspond to database used. See [sylph-tax](https://github.com/bluenote-1577/sylph-tax) for available database. If you use GTDB-R220 or R214, you must use the **correct** R220 or R214 taxonomy. 
 
 The script outputs a new file called `prefix_MYSAMPLENAME.sylphmpa` for each sample in the results file. Investigating one file gives the following:
 
