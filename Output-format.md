@@ -34,7 +34,7 @@ reads.fq   genome.fa   78.1242   81.8234   97.53   264.000   NA-NA   HIGH   NA-N
 
 ## How do I get a taxonomic profile like MetaPhlAn?
 
-See the [manual outlined here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph).
+See the [manual outlined here](https://github.com/bluenote-1577/sylph/wiki/Incorporating-taxonomic-information-into-sylph-with-sylph%E2%80%90tax).
 
 ## Note on containment ANI
 
