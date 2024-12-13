@@ -1,3 +1,6 @@
+> [!WARNING]
+> sylph-utils has been replaced with [sylph-tax](https://github.com/bluenote-1577/sylph-tax). sylph-utils still works but will not be updated anymore. 
+
 ## [sylph-utils](https://github.com/bluenote-1577/sylph-utils) - scripts for integrating taxonomic information
 
 The [sylph-utils](https://github.com/bluenote-1577/sylph-utils) repository contains scripts/metadata for integrating taxonomy information into sylph's output. Details are given below.
