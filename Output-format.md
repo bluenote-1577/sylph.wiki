@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This page may be outdated. Please [go to the official docs instead](https://sylph-docs.github.io/Output-format/).
+
 ## TSV Output
 
 Sylph outputs a TSV (tab-separated values) file. Each row is one genome detected in the metagenome sample. 
