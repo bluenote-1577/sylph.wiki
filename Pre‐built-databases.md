@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This page is outdated. Please [go to the official documentation instead](https://sylph-docs.github.io/pre%E2%80%90built-databases/).
+
 Pre-sketched databases available for download below. All databases work from sylph version 0.3.x onwards. 
 
 * Use the `http://faust.compbio.cs.cmu.edu` links if possible. We provide mirrors on google cloud, but this costs us more money.
