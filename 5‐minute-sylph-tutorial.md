@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This page may be out of date. Please go [to the official docs here](https://sylph-docs.github.io/5%E2%80%90minute-sylph-tutorial/).
+
 ## 5 minute tutorial
 
 ### Sketching 
