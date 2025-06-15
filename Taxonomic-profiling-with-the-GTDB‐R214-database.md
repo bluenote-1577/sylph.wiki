@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This page may be outdated. Please go to [the official documentation instead](https://sylph-docs.github.io/taxonomic-profiling-tutorial/).
+
 In this tutorial, we will use sylph to do
 
 1. Multi-sample prokaryotic metagenomic profiling with the GTDB-R214 database 
