@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This page may be outdated. Please go to [the official docs instead](https://sylph-docs.github.io/sylph-can-cannot/).
+
 # Introduction: what is sylph?
 
 Sylph is an **extremely fast and memory efficient** program for profiling and searching metagenomic samples against databases. 
