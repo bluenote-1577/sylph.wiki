@@ -1,3 +1,5 @@
+> [!IMPORTANT]
+> This page may be out of date. Please go [to the official docs here](https://sylph-docs.github.io/sylph-tax/)
 
 > [!NOTE]
 > This manual uses [sylph-tax](https://github.com/bluenote-1577/sylph-tax), which replaces the old [sylph-utils](https://github.com/bluenote-1577/sylph-utils) program for taxonomy integration. The old manual for `sylph-utils` [is available here](https://github.com/bluenote-1577/sylph/wiki/Integrating-taxonomic-information-with-sylph). 
