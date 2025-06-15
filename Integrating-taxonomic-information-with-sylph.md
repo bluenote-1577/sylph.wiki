@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This page is outdated. [Use sylph-tax with the official documentation instead](https://sylph-docs.github.io/sylph-tax/).
+
 > [!WARNING]
 > sylph-utils has been replaced with [sylph-tax](https://github.com/bluenote-1577/sylph-tax). sylph-utils still works but will not be updated anymore. 
 
