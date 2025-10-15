@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> This page may be outdated. Please go [to the official documentation instead](https://sylph-docs.github.io/sylph-cookbook/).
+> This PAGE IS OUTDATED. Please go [to the official documentation instead](https://sylph-docs.github.io/sylph-cookbook/).
 
 # Sylph cookbook
 
