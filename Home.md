@@ -1,1 +1,1 @@
-Welcome to the sylph wiki. See the sidebar to the right for tutorials and more information. 
+WARNING: this Wiki is **out of date**. Please see current documentation at https://sylph-docs.github.io/
